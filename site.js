@@ -102,39 +102,93 @@
     });
   });
 
-  /* Calendrier Cal.com : chargé quand la section approche, avec un repli
-     (lien direct, téléphone, WhatsApp) si le service ne répond pas. */
+  /* Calendrier Cal.com, chargé quand la section approche.
+     Le script de Cal.com exige son « chargeur » officiel : une fonction
+     window.Cal qui met les instructions en file d'attente AVANT que le
+     script n'arrive. Sans elle, le script s'arrête net au chargement
+     (« Cal is not defined ») et le calendrier ne s'affiche jamais.
+     Le panneau de repli (lien direct, téléphone, WhatsApp) reste visible
+     tant que le calendrier n'est pas prêt. */
   var widget = document.getElementById('cal-widget');
   if (widget) {
     var repli = document.getElementById('cal-repli');
     var etat = document.getElementById('cal-etat');
-    var vu = new MutationObserver(function () {
-      if (widget.querySelector('iframe')) {
-        vu.disconnect();
-        setTimeout(function () { if (repli) repli.classList.add('fini'); }, 500);
-      }
-    });
-    vu.observe(widget, { childList: true, subtree: true });
-
-    var echec = function () {
-      if (widget.querySelector('iframe')) return;
-      if (etat) etat.textContent = 'Le calendrier ne répond pas pour le moment. Réservez par téléphone au 078 731 07 32, sur WhatsApp, ou ouvrez-le dans un nouvel onglet.';
+    var pret = false;
+    var montrer = function () {
+      if (pret) return;
+      pret = true;
+      if (repli) repli.classList.add('fini');
+    };
+    var echec = function (texte) {
+      if (pret) return;
+      if (etat) etat.textContent = texte || 'Le calendrier met du temps à s’afficher. Ouvrez-le dans un nouvel onglet, ou réservez par téléphone au 078 731 07 32 ou sur WhatsApp.';
     };
     var charger = function () {
-      var s = document.createElement('script');
-      s.src = 'https://app.cal.com/embed/embed.js';
-      s.async = true;
-      s.onload = function () {
-        if (!window.Cal) { echec(); return; }
-        try {
-          window.Cal('init', { origin: 'https://cal.com' });
-          window.Cal('inline', { elementOrSelector: '#cal-widget', calLink: widget.dataset.cal });
-          window.Cal('ui', { theme: 'light', hideEventTypeDetails: false });
-        } catch (e) { echec(); }
-      };
-      s.onerror = echec;
-      document.head.appendChild(s);
-      setTimeout(echec, 12000);
+      /* Chargeur officiel de Cal.com (embed-snippet), avec en plus une
+         alerte si le script ne peut pas être téléchargé. */
+      (function (C, A, L) {
+        var p = function (a, ar) { a.q.push(ar); };
+        var d = C.document;
+        C.Cal = C.Cal || function () {
+          var cal = C.Cal, ar = arguments;
+          if (!cal.loaded) {
+            cal.ns = {}; cal.q = cal.q || [];
+            var s = d.createElement('script');
+            s.src = A; s.async = true;
+            s.onerror = function () { echec(); };
+            d.head.appendChild(s);
+            cal.loaded = true;
+          }
+          if (ar[0] === L) {
+            var api = function () { p(api, arguments); };
+            var ns = ar[1];
+            api.q = api.q || [];
+            if (typeof ns === 'string') {
+              cal.ns[ns] = cal.ns[ns] || api;
+              p(cal.ns[ns], ar);
+              p(cal, ['initNamespace', ns]);
+            } else {
+              p(cal, ar);
+            }
+            return;
+          }
+          p(cal, ar);
+        };
+      })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+      var Cal = window.Cal;
+      Cal('init', { origin: 'https://cal.com' });
+      Cal('inline', {
+        elementOrSelector: '#cal-widget',
+        calLink: widget.dataset.cal,
+        config: { layout: 'month_view', theme: 'light' }
+      });
+      Cal('ui', {
+        theme: 'light',
+        layout: 'month_view',
+        hideEventTypeDetails: false,
+        cssVarsPerTheme: { light: { 'cal-brand': '#000000' }, dark: { 'cal-brand': '#ffffff' } }
+      });
+      Cal('on', { action: 'linkReady', callback: montrer });
+      Cal('on', {
+        action: 'linkFailed',
+        callback: function () {
+          pret = false;
+          if (repli) repli.classList.remove('fini');
+          echec('Le calendrier n’a pas pu s’afficher. Ouvrez-le dans un nouvel onglet, ou réservez par téléphone au 078 731 07 32 ou sur WhatsApp.');
+        }
+      });
+
+      /* Filet : si l'évènement « prêt » n'arrive pas, on montre quand même
+         le calendrier dès que sa page a fini de charger. */
+      var guet = new MutationObserver(function () {
+        var iframe = widget.querySelector('iframe');
+        if (!iframe) return;
+        guet.disconnect();
+        iframe.addEventListener('load', function () { setTimeout(montrer, 1500); });
+      });
+      guet.observe(widget, { childList: true, subtree: true });
+      setTimeout(function () { echec(); }, 15000);
     };
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
