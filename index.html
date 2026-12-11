@@ -1,987 +1,206 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Axium.Perform — massage sportif, relaxation et hijama à Genève. Récupération et performance, par un praticien lui-même athlète de demi-fond.">
-<meta name="theme-color" content="#F0F0EE">
-<meta name="color-scheme" content="light">
-
-<title>Axium.Perform — Récupération &amp; Performance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axium.Perform | Massage sportif, relaxation et hijama à Genève</title>
+<meta name="description" content="Massage sportif, relaxation et hijama à Genève, par un praticien lui-même athlète de demi-fond. Massage 30 min 40.–, relaxation 1 h 70.–. Réservation en ligne.">
 <link rel="canonical" href="https://axium-perform.github.io/axium-perform/">
-
-<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:site_name" content="Axium.Perform">
-<meta property="og:title" content="Axium.Perform — Récupération &amp; Performance">
-<meta property="og:description" content="Massage sportif, relaxation et hijama à Genève. Récupération et performance, par un praticien lui-même athlète de demi-fond.">
-<!-- og:image doit être une URL ABSOLUE pour l'aperçu WhatsApp/LinkedIn. -->
-<meta property="og:image" content="0fc6911e-bb7e-4be2-9817-8390221d3612.JPG">
+<meta property="og:image" content="https://axium-perform.github.io/axium-perform/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2314140F'/%3E%3Cpath transform='translate(32.47 78.00) scale(0.07671 -0.07671)' fill='%23FFFFFF' d='M-3 0Q-18 0 -18 10Q-18 20 -4 23L11 26Q31 30 41.0 45.5Q51 61 58 89L213 714Q215 724 219.5 727.0Q224 730 228 730Q233 730 237.5 727.0Q242 724 244 714L402 80Q409 52 418.0 41.0Q427 30 446 26L461 23Q475 20 475 10Q475 0 460 0H289Q275 0 275 11Q275 22 292 23L311 25Q328 27 332.5 36.0Q337 45 332 67L294 222Q288 248 261 248H156Q130 248 123 222L89 88Q74 31 119 25L134 23Q151 20 151 11Q151 0 137 0ZM153 278H263Q279 278 276 295L212 563H207L140 295Q137 278 153 278Z'/%3E%3C/svg%3E">
-
-<link rel="preload" as="font" type="font/woff2" href="fonts/InstrumentSerif-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/InstrumentSans-latin.woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css">
-
-<style>
-
-/* ═══════════════════════════════════════════════════════════════════
-   AXIUM.PERFORM — d'après la direction de drinknomio.com
-   ───────────────────────────────────────────────────────────────────
-   Ce qui fait cette direction, et qu'on reprend :
-
-   1. Une SERIF à fort contraste pour tous les titres. C'est elle qui
-      porte toute la personnalité ; le reste peut rester neutre.
-   2. Des BOUTONS rectangulaires à filet fin, petits et discrets — pas
-      des pilules pleines qui crient.
-   3. Un fond GRIS CHAUD plutôt que du blanc pur, alterné avec du blanc.
-   4. La COULEUR réduite à de minuscules pastilles dans les listes.
-      Chez eux c'est un vert ; ici c'est le bleu du logo Axium.
-   5. Beaucoup d'air, des filets d'un cheveu, presque aucun arrondi.
-
-   BLANC     #FFFFFF
-   PAPIER    #F0F0EE  — gris chaud, le fond d'une section sur deux
-   ENCRE     #14140F  — noir chaud
-   ACCENT    #0E7C99  — le bleu du logo. Pastilles et rien d'autre.
-   ═══════════════════════════════════════════════════════════════════ */
-
-:root{
-  /* Relevé dans la feuille de style de drinknomio.com, pas deviné :
-     leur palette est strictement neutre. Du blanc, du noir franc, deux
-     gris de fond, et rien de chaud nulle part. L'ancienne palette d'ici
-     tirait sur le beige — c'était une invention. */
-  --blanc:#FFFFFF;
-  --papier:#EFEFEF;       /* leur --color-pale  */
-  --papier-2:#E9E9E9;     /* leur --color-light */
-  --encre:#000000;        /* du noir, pas un noir chaud */
-  --gris:#4D4D4D;
-  --gris-faible:#656565;  /* leur --color-line */
-  --ligne:rgba(0,0,0,0.12);
-  --ligne-forte:rgba(0,0,0,0.32);
-
-  /* Leur accent à eux est un vert vif, #6eff70. Je garde le bleu
-     d'Axium : reprendre leur vert ferait de ce site une copie de leur
-     marque, pas un site qui s'en inspire. */
-  --accent:#0E7C99;
-
-  /* Leurs boutons n'ont aucun arrondi, et aucun de leurs textes n'est
-     espacé : --BUTTON-RADIUS vaut 0, et toutes leurs variables
-     d'interlettrage valent « normal ». */
-  --rayon:0px;
-
-  /* Leur gabarit fait 3000 px de large pour une gouttière de 20 px :
-     autrement dit, la page touche les bords. On s'en approche sans
-     aller jusqu'à 20 px, illisible sur un grand écran. */
-  --gouttiere:clamp(18px,2.6vw,52px);
-  --ease:cubic-bezier(0.22,1,0.36,1);
-
-  /* ── Échelle d'espacement fluide ──────────────────────────────────
-     Un seul jeu de valeurs, qui grandit avec la page. On ne répète
-     plus « petit sur mobile, grand sur écran » à chaque composant :
-     l'espacement est continu, il n'attend aucun point de rupture. */
-  --e1:clamp(6px,0.5vw,10px);
-  --e2:clamp(10px,0.9vw,16px);
-  --e3:clamp(16px,1.5vw,26px);
-  --e4:clamp(24px,2.4vw,40px);
-  --e5:clamp(36px,4vw,64px);
-  --e6:clamp(56px,7vw,110px);
-
-}
-
-*,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
-
-/* La racine grandit avec la fenêtre, donc toutes les tailles exprimées
-   en rem suivent d'un coup — titres, textes, marges internes.
-
-   Les TROIS bornes sont en rem, y compris la plus haute. C'est la
-   condition pour que le réglage « taille de police » du navigateur
-   continue d'agir : avec un plafond en px, le texte de quelqu'un qui a
-   réglé son navigateur sur 200 % resterait bloqué à 19px. Dans une
-   déclaration font-size sur html, rem vaut la taille par défaut du
-   navigateur, donc l'échelle entière suit ce réglage. Vérifié à 32px. */
-html{
-  font-size:clamp(0.9375rem, 0.875rem + 0.35vw, 1.1875rem);
-  scroll-behavior:smooth;
-  scroll-padding-top:calc(88px + var(--e2));
-  background:var(--blanc);
-}
-
-body{
-  font-family:'Instrument Sans','Inter',system-ui,sans-serif;
-  font-weight:400;
-  font-size:1rem;
-  background:var(--blanc);
-  color:var(--encre);
-  line-height:1.62;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-body.is-locked{ overflow:hidden; }
-
-img{ display:block; max-width:100%; }
-a{ color:inherit; text-decoration:none; }
-ul{ list-style:none; }
-::selection{ background:var(--encre); color:var(--blanc); }
-
-a:focus-visible, button:focus-visible, summary:focus-visible{
-  outline:2px solid var(--accent); outline-offset:3px;
-}
-
-/* La page n'a plus de colonne centrale bornée à 1280 px. Sur un grand
-   écran, elle laissait plus de 300 px de vide de chaque côté, et surtout
-   elle désalignait tout : la bande de repères, elle, court d'un bord à
-   l'autre et se contente de la gouttière. Le texte du premier repère
-   commençait donc 300 px à gauche du logo censé lui répondre.
-
-   Une seule règle de bord pour tout le monde : la gouttière. Ce qui est
-   dans .wrap et ce qui traverse la page se calent désormais sur le même
-   trait, quelle que soit la largeur de l'écran.
-
-   Ce n'est pas pour autant une invitation à des lignes de 200 signes :
-   la longueur des textes reste tenue là où on lit vraiment, par des
-   largeurs en ch posées sur les paragraphes eux-mêmes. */
-.wrap{ padding-inline:var(--gouttiere); }
-
-/* La mesure de lecture, en revanche, reste bornée — mais calée à gauche,
-   pas centrée : une colonne isolée au milieu d'un écran large est
-   exactement ce qu'on cherche à éviter. La gouttière s'ajoute à la
-   mesure au lieu de la manger, sinon le texte rétrécirait à mesure que
-   l'écran grandit. */
-.etroit{ max-width:calc(62rem + 2 * var(--gouttiere)); }
-
-/* ═══════════ GRILLES À FILETS ═══════════
-   Le filet de séparation est le fond qui transparaît dans un écart d'un
-   pixel. C'est ce qui rend la grille repliable : un border-right laisse
-   un trait orphelin dès qu'une ligne se remplit à moitié, un écart non.
-
-   Le nombre de colonnes se décide sur la largeur du CONTENEUR, jamais
-   sur celle de l'écran. Deux conséquences : la grille se réorganise
-   aussi quand c'est la colonne qui rétrécit, et le même composant reste
-   juste où qu'on le place. */
-.mesure{ container-type:inline-size; }
-
-.grille{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:1px;
-  background:var(--ligne);
-  border-block:1px solid var(--ligne);
-}
-.grille > *{ background:var(--cellule,var(--blanc)); }
-.sur-papier, .reperes{ --cellule:var(--papier); }
-
-/* Trois éléments : trois colonnes, ou une. Jamais deux — une rangée de
-   trois cartes présentée à « deux plus une » a l'air cassée, pas
-   adaptée. C'est précisément ce qu'auto-fit ne sait pas éviter : il
-   remplit au mieux sans savoir combien d'éléments il a à placer. */
-@container (min-width:50rem){
-  .cartes, .reperes, .extras{ grid-template-columns:repeat(3,1fr); }
-}
-
-/* Quatre étapes : quatre, deux, ou une. Le palier à trois est sauté
-   pour la même raison. */
-@container (min-width:32rem){ .etapes{ grid-template-columns:repeat(2,1fr); } }
-@container (min-width:58rem){ .etapes{ grid-template-columns:repeat(4,1fr); } }
-
-.sr{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-
-.skip-link{
-  position:fixed; top:10px; left:10px; z-index:300;
-  padding:10px 18px; background:var(--encre); color:var(--blanc);
-  font-size:.78rem; letter-spacing:.04em;
-  transform:translateY(-200%); transition:transform .3s var(--ease);
-}
-.skip-link:focus-visible{ transform:translateY(0); outline-color:var(--blanc); }
-
-/* ═══════════ TYPOGRAPHIE ═══════════ */
-/* La serif fait tout le travail d'expression. Poids 400 uniquement :
-   son contraste naturel suffit, l'alourdir la banaliserait. */
-h1,h2,h3,.serif{
-  font-family:'Instrument Serif',Georgia,serif;
-  font-weight:400;
-  letter-spacing:-0.005em;
-  line-height:1.1;
-}
-
-h1{ font-size:clamp(2.6rem,5.6vw,4.2rem); }
-h2{ font-size:clamp(2rem,4vw,3.1rem); margin-bottom:16px; text-wrap:balance; }
-h3{ font-size:1.32rem; }
-
-/* Pas de capitales espacées : chez eux, toutes les variables
-   d'interlettrage valent « normal », y compris celle des intertitres.
-   Les petites capitales tracées que j'avais posées ici venaient d'une
-   idée que je me faisais du registre, pas de leur page. */
-.eyebrow{
-  font-size:.82rem;
-  color:var(--gris-faible);
-  margin-bottom:14px;
-}
-
-.lede{
-  font-size:1.02rem;
-  color:var(--gris);
-  max-width:56ch;
-  margin-bottom:clamp(40px,5vw,60px);
-  text-wrap:pretty;
-}
-
-/* ═══════════ BOUTONS ═══════════ */
-/* Rectangulaires, petits, un filet d'un cheveu. Discrets par choix. */
-.btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  padding:11px 22px;
-  border:1px solid var(--encre);
-  border-radius:var(--rayon);
-  background:transparent; color:var(--encre);
-  font-family:'Instrument Sans',sans-serif;
-  font-size:.88rem; font-weight:400;
-  cursor:pointer;
-  transition:background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease);
-}
-.btn:hover{ background:var(--encre); color:var(--blanc); }
-.btn--plein{ background:var(--encre); color:var(--blanc); }
-.btn--plein:hover{ background:transparent; color:var(--encre); }
-.btn--clair{ border-color:var(--blanc); color:var(--blanc); background:transparent; }
-.btn--clair:hover{ background:var(--blanc); color:var(--encre); }
-.btn--clair-plein{ background:var(--blanc); color:var(--encre); border-color:var(--blanc); }
-.btn--clair-plein:hover{ background:transparent; color:var(--blanc); }
-
-/* ═══════════ BANDE D'ANNONCE ═══════════
-   Une bande noire au ras du haut, texte blanc : c'est la première chose
-   de leur page, avant même l'en-tête. Elle ne colle pas au défilement,
-   elle passe et on ne la revoit plus. */
-.annonce{ background:var(--encre); color:var(--blanc); }
-.annonce .wrap{ display:flex; align-items:center; min-height:38px; }
-.annonce p{ font-size:.78rem; }
-.annonce span{ color:rgba(255,255,255,.62); }
-/* Sur un écran étroit, la mention d'annulation fait passer la bande sur
-   deux lignes et lui donne le poids d'une section. Elle reste dans les
-   questions et dans le pied ; ici elle s'efface. */
-@media (max-width:560px){ .annonce span{ display:none; } }
-
-/* ═══════════ EN-TÊTE ═══════════ */
-header{
-  position:sticky; top:0; z-index:100;
-  background:var(--papier);
-  border-bottom:1px solid transparent;
-  transition:border-color .3s var(--ease);
-}
-html.is-scrolled header{ border-bottom-color:var(--ligne); }
-
-.hd{ display:flex; align-items:center; justify-content:space-between; gap:20px; height:88px; }
-
-/* Le logo : le nom en serif, et la précision rejetée à droite derrière
-   un filet vertical.
-
-   Le filet est un élément à part entière, pas une bordure posée sur le
-   nom. C'est ce qui lui permet de s'étirer sur toute la hauteur du bloc
-   quelle que soit la ligne la plus haute — align-items:stretch s'en
-   charge, et le dessin tient sans qu'aucune hauteur soit écrite. */
-.logo{ display:inline-flex; align-items:stretch; gap:10px; }
-.logo-nom{
-  font-family:'Instrument Serif',Georgia,serif; font-weight:400;
-  font-size:1.44rem; line-height:.95; letter-spacing:-0.01em;
-}
-.logo-filet{ width:1px; flex:none; background:var(--ligne-forte); }
-.logo-qualif{
-  align-self:center; white-space:nowrap;
-  font-size:.5rem; letter-spacing:.24em; text-transform:uppercase;
-  color:var(--gris-faible); line-height:1.38;
-}
-.logo--grand .logo-nom{ font-size:2.15rem; }
-.logo--grand .logo-qualif{ font-size:.64rem; }
-
-.nav{ display:flex; align-items:center; gap:clamp(20px,2.6vw,36px); }
-.nav a{ font-size:.9rem; color:var(--encre); transition:color .22s var(--ease); }
-.nav a:hover{ color:var(--gris-faible); }
-
-.burger{ display:none; width:38px; height:38px; border:0; background:none; cursor:pointer; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
-.burger i{ width:19px; height:1px; background:var(--encre); transition:transform .3s var(--ease), opacity .2s var(--ease); }
-.burger.open i:nth-child(1){ transform:translateY(6px) rotate(45deg); }
-.burger.open i:nth-child(2){ opacity:0; }
-.burger.open i:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
-
-@media (max-width:900px){ .nav, .hd > .btn{ display:none; } .burger{ display:flex; } }
-
-/* Le panneau part du bas de l'en-tête, mesuré à l'ouverture. Une valeur
-   écrite en dur ne marcherait pas : tant que la bande d'annonce est à
-   l'écran, l'en-tête est poussé vers le bas, et le panneau lui
-   recouvrirait le menu. */
-.mob{
-  position:fixed; inset:var(--sous-entete,88px) 0 0; z-index:99;
-  background:var(--papier);
-  padding:24px var(--gouttiere) 40px;
-  display:flex; flex-direction:column;
-  opacity:0; visibility:hidden;
-  transition:opacity .25s var(--ease), visibility 0s linear .25s;
-  overflow-y:auto;
-}
-.mob.open{ opacity:1; visibility:visible; transition:opacity .25s var(--ease); }
-.mob a{
-  font-family:'Instrument Serif',Georgia,serif;
-  font-size:1.8rem; padding:13px 0;
-  border-bottom:1px solid var(--ligne);
-}
-.mob .btn{ margin-top:24px; align-self:flex-start; }
-
-/* ═══════════ SECTIONS ═══════════ */
-section{ padding:var(--e6) 0; }
-.sur-papier{ background:var(--papier); }
-
-/* ═══════════ HERO ═══════════ */
-/* Photo pleine largeur, texte posé dessus en bas à gauche. */
-/* svh plutôt que vh : sur mobile, vh compte la barre d'outils du
-   navigateur comme si elle n'était pas là, et le bas du héros passe
-   sous elle. La borne haute empêche le héros d'avaler tout un grand
-   écran — passé une certaine taille, mieux vaut laisser voir la suite. */
-.hero{
-  position:relative; padding:0;
-  min-height:clamp(440px, 76svh, 780px);
-  display:flex; align-items:flex-end; overflow:hidden;
-}
-.hero-media{ position:absolute; inset:0; z-index:0; }
-.hero-media img{ width:100%; height:100%; object-fit:cover; object-position:58% 78%; }
-/* Deux voiles superposés : l'un depuis la gauche pour la colonne de
-   texte, l'autre depuis le bas pour asseoir les boutons. Un seul voile
-   horizontal laissait le titre déborder sur le ciel clair. */
-.hero-media::after{
-  content:''; position:absolute; inset:0;
-  background:
-    linear-gradient(90deg, rgba(6,6,5,.88) 0%, rgba(6,6,5,.82) 46%, rgba(6,6,5,.54) 70%, rgba(6,6,5,0) 92%),
-    linear-gradient(0deg, rgba(6,6,5,.52) 0%, rgba(6,6,5,0) 62%);
-}
-/* Sur écran étroit, le texte occupe toute la largeur : un voile venant
-   de la gauche n'aide plus. On bascule sur un voile venant du bas, où le
-   texte est posé. Mesuré : 3,2:1 avant, au-dessus de 4,5 après. */
-@media (max-width:900px){
-  .hero-media::after{
-    background:linear-gradient(0deg, rgba(6,6,5,.90) 0%, rgba(6,6,5,.86) 52%, rgba(6,6,5,.78) 78%, rgba(6,6,5,.58) 100%);
-  }
-}
-
-.hero-in{ position:relative; z-index:1; padding:0 0 clamp(48px,6vw,80px); max-width:min(100%,33rem); color:var(--blanc); }
-.hero h1{ font-size:clamp(2.4rem,4.8vw,3.7rem); margin-bottom:var(--e2); text-wrap:balance; }
-.hero-in > p{ font-size:1rem; color:rgba(255,255,255,.86); max-width:44ch; margin-bottom:var(--e3); }
-.hero-actions{ display:flex; gap:10px; flex-wrap:wrap; }
-
-/* Repères */
-/* Pas de background ici : c'est celui de .grille qui doit transparaître
-   dans l'écart d'un pixel pour faire les filets. Le papier est porté par
-   les cellules, via --cellule. Le haut reste sans filet, le héros fait
-   déjà la séparation. */
-.reperes{ border-top:0; }
-.repere{ padding:var(--e3) var(--gouttiere); }
-.repere b{ display:block; font-weight:500; font-size:.96rem; margin-bottom:2px; }
-.repere span{ font-size:.86rem; color:var(--gris-faible); }
-
-/* ═══════════ PRESTATIONS ═══════════ */
-/* Pas de cartes encadrées : des colonnes séparées par un filet, comme
-   chez eux. C'est le vide qui fait la séparation. */
-.cartes{ border-bottom:0; }
-/* Le retrait latéral ne sert qu'à séparer deux colonnes voisines : il
-   n'a rien à faire aux extrémités de la rangée, ni quand il n'y a qu'une
-   colonne. Sinon le texte des cartes rentre de 38 px par rapport au
-   titre qui les annonce — invisible sur un téléphone, flagrant sur un
-   grand écran, où l'œil a toute la hauteur pour suivre le bord gauche. */
-.carte{
-  display:flex; flex-direction:column;
-  padding:var(--e4) 0;
-}
-@container (min-width:50rem){
-  .carte{ padding-inline:clamp(22px,2.6vw,38px); }
-  .cartes > :first-child{ padding-left:0; }
-  .cartes > :last-child{ padding-right:0; }
-}
-.carte h3{ margin-bottom:10px; }
-.carte > p{ color:var(--gris); font-size:.93rem; margin-bottom:var(--e3); }
-
-/* Entre 32 et 50rem, la grille est à une colonne mais large : la carte
-   occupe toute la page. L'étirer telle quelle donnerait des lignes de
-   texte interminables et une liste perdue dans le vide, alors elle se
-   remet d'elle-même sur deux colonnes. Au-delà de 50rem la grille repasse
-   à trois cartes étroites, et ce partage n'a plus lieu d'être — d'où
-   l'intervalle fermé plutôt qu'un simple minimum.
-
-   La borne haute est calée juste sous celle de la grille : les deux
-   règles se relaient sans laisser de trou ni se chevaucher. */
-@container (min-width:32rem) and (max-width:49.999rem){
-  .carte{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    column-gap:var(--e5);
-    align-content:start;
-  }
-  .carte h3{ font-size:1.5rem; }
-  .carte > p{ margin-bottom:0; }
-  .carte ul{ grid-column:2; grid-row:1 / span 3; margin-bottom:0; align-self:start; }
-  .carte-bas{ grid-column:1; margin-top:var(--e4); }
-  .carte-lien{ grid-column:1; }
-}
-
-.carte ul, .liste{ display:grid; gap:0; margin-bottom:26px; }
-.carte li, .liste li{
-  position:relative; padding:9px 0 9px 20px;
-  font-size:.88rem; color:var(--gris);
-  border-top:1px solid var(--ligne);
-}
-.carte li:last-child, .liste li:last-child{ border-bottom:1px solid var(--ligne); }
-/* La pastille : le seul endroit où la couleur apparaît. */
-.carte li::before, .liste li::before{
-  content:''; position:absolute; left:0; top:1.05em;
-  width:7px; height:7px; border-radius:50%; background:var(--accent);
-}
-
-.carte-bas{ margin-top:auto; display:flex; align-items:baseline; gap:12px; }
-.prix{ font-family:'Instrument Serif',Georgia,serif; font-size:2rem; line-height:1; }
-.prix.mot{ font-size:1.24rem; }
-.duree{ font-size:.82rem; color:var(--gris-faible); }
-
-.carte-lien{ margin-top:16px; font-size:.86rem; border-bottom:1px solid var(--ligne-forte); align-self:flex-start; padding-bottom:2px; transition:border-color .22s var(--ease); }
-.carte-lien:hover{ border-bottom-color:var(--encre); }
-
-.extras{ margin-top:var(--e5); }
-.extra{ padding:var(--e3) 0; }
-@container (min-width:50rem){
-  .extra{ padding-inline:clamp(20px,2.4vw,34px); }
-  .extras > :first-child{ padding-left:0; }
-  .extras > :last-child{ padding-right:0; }
-}
-.extra b{ display:block; font-weight:500; font-size:.93rem; margin-bottom:2px; }
-.extra span{ font-size:.86rem; color:var(--gris-faible); }
-.extra em{ font-style:normal; color:var(--encre); }
-
-.note-tarifs{ margin-top:26px; font-size:.82rem; color:var(--gris-faible); }
-
-/* ═══════════ TABLEAU D'ORIENTATION ═══════════ */
-/* Repris de leur tableau d'usage : une ligne par situation, une pastille
-   par prestation conseillée. Plus rapide à lire qu'un paragraphe. */
-.orient{
-  display:grid; gap:var(--e5); align-items:start;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));
-}
-
-.tbl{ width:100%; border-collapse:collapse; font-size:.92rem; }
-.tbl th{
-  text-align:left; font-weight:400; color:var(--gris-faible);
-  font-size:.82rem; padding:0 12px 12px 0;
-  border-bottom:1px solid var(--ligne);
-}
-.tbl th:not(:first-child), .tbl td:not(:first-child){ text-align:center; width:20%; }
-.tbl td{ padding:15px 12px 15px 0; border-bottom:1px solid var(--ligne); }
-.tbl tr:last-child td{ border-bottom:0; }
-.pastille{ display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--accent); }
-.pastille--vide{ background:transparent; border:1px solid var(--ligne-forte); }
-
-.legende{ display:grid; gap:9px; margin-top:22px; }
-.legende li{ display:flex; align-items:center; gap:10px; font-size:.86rem; color:var(--gris); }
-
-/* ═══════════ ÉTAPES ═══════════ */
-.etape{ padding:var(--e4) 0; }
-@container (min-width:32rem) and (max-width:57.999rem){
-  .etapes > :nth-child(odd){ padding-right:clamp(20px,2.4vw,34px); }
-  .etapes > :nth-child(even){ padding-left:clamp(20px,2.4vw,34px); }
-}
-@container (min-width:58rem){
-  .etape{ padding-inline:clamp(20px,2.4vw,34px); }
-  .etapes > :first-child{ padding-left:0; }
-  .etapes > :last-child{ padding-right:0; }
-}
-.etape i{ display:block; font-style:normal; font-size:.8rem; color:var(--gris-faible); margin-bottom:12px; }
-.etape h3{ font-size:1.18rem; margin-bottom:7px; }
-.etape p{ font-size:.89rem; color:var(--gris); }
-
-/* ═══════════ TEXTE EN VIS-À-VIS D'UNE IMAGE ═══════════
-   Deux colonnes qui s'empilent d'elles-mêmes quand il n'y a plus la
-   place pour deux. Aucune largeur d'écran n'est nommée : c'est la place
-   disponible qui tranche.
-
-   align-items:start, et pas center. Centrer verticalement une colonne de
-   texte contre une image plus haute qu'elle la fait flotter au milieu du
-   vide, sans rien pour la retenir. Alignée en haut, elle part du même
-   trait que l'image, et la page garde une ligne d'horizon.
-
-   La colonne de texte est la plus large des deux : c'est elle qu'on lit,
-   l'image n'est qu'un appui. */
-.duo{
-  display:grid; align-items:start;
-  gap:var(--e5) clamp(30px,5vw,80px);
-  grid-template-columns:1fr;
-}
-@container (min-width:48rem){
-  .duo{ grid-template-columns:1.2fr 1fr; }
-}
-.duo > div > p{ color:var(--gris); max-width:52ch; margin-bottom:var(--e2); }
-.duo > div > p:last-of-type{ margin-bottom:0; }
-.duo .liste{ margin-top:var(--e3); margin-bottom:0; }
-.duo-image img{ width:100%; height:auto; }
-
-/* Le portrait remplit sa colonne et commence à son bord gauche. C'est
-   la colonne, désormais la plus étroite des deux, qui le tient : plus
-   besoin d'une largeur maximale posée à la main. */
-.portrait{ width:100%; justify-self:start; }
-.portrait img{ width:100%; aspect-ratio:4/5; object-fit:cover; object-position:54% 62%; }
-
-/* ═══════════ DÉCLARATION ═══════════
-   La bande d'encre qui coupe la page juste après le héros. Elle portait
-   une liste de mots qui défilait ; elle porte maintenant une phrase, qui
-   dit quelque chose. Rien à lire de plus, rien à cliquer.
-
-   Plus basse et moins haute de corps que lorsqu'elle fermait la page :
-   ici elle suit immédiatement le titre du héros, et deux serifs de même
-   taille coup sur coup se feraient concurrence. */
-.declaration{ background:var(--encre); color:var(--blanc); padding:var(--e5) 0; }
-.declaration blockquote{
-  font-family:'Instrument Serif',Georgia,serif; font-weight:400;
-  font-size:clamp(1.6rem,3.4vw,2.6rem); line-height:1.15;
-  max-width:26ch; text-wrap:balance;
-}
-.declaration figcaption{ margin-top:var(--e3); font-size:.82rem; color:rgba(255,255,255,.62); }
-
-/* ═══════════ PRATICIEN ═══════════ */
-/* La remise à zéro globale enlève la marge des paragraphes ; il faut la
-   rendre là où plusieurs se suivent, sinon le texte forme un seul pavé.
-   La mesure est bornée ici, pas sur .etroit : la largeur de 62rem sert
-   aussi à des blocs qui ne sont pas du texte courant. */
-#praticien p{ color:var(--gris); max-width:66ch; margin-bottom:var(--e2); }
-#praticien p:last-child{ margin-bottom:0; }
-#praticien strong{ color:var(--encre); font-weight:500; }
-#praticien h2{ margin-bottom:var(--e3); }
-
-/* ═══════════ QUESTIONS ═══════════ */
-.faq details{ border-bottom:1px solid var(--ligne); }
-.faq details:first-of-type{ border-top:1px solid var(--ligne); }
-.faq summary{
-  display:flex; align-items:center; justify-content:space-between; gap:20px;
-  padding:19px 2px; cursor:pointer; list-style:none;
-  font-family:'Instrument Serif',Georgia,serif; font-size:1.18rem;
-  transition:color .22s var(--ease);
-}
-.faq summary::-webkit-details-marker{ display:none; }
-.faq summary:hover{ color:var(--gris-faible); }
-.faq summary i{ flex:none; width:11px; height:11px; border-right:1px solid var(--encre); border-bottom:1px solid var(--encre); transform:rotate(45deg) translate(-3px,-3px); transition:transform .3s var(--ease); }
-.faq details[open] summary i{ transform:rotate(225deg) translate(-3px,-3px); }
-.faq-corps{ padding:0 2px 24px; max-width:70ch; }
-.faq-corps p{ color:var(--gris); font-size:.94rem; margin-bottom:11px; }
-.faq-corps p:last-child{ margin-bottom:0; }
-
-.vigilance{ margin-top:clamp(40px,5vw,60px); padding-top:30px; border-top:1px solid var(--ligne); }
-.vigilance h3{ font-size:1.24rem; margin-bottom:10px; }
-.vigilance > p{ color:var(--gris); font-size:.92rem; margin-bottom:18px; max-width:66ch; }
-.vigilance ul{
-  display:grid; row-gap:0; column-gap:var(--e5);
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
-}
-.vigilance li{ position:relative; padding:9px 0 9px 20px; font-size:.88rem; color:var(--gris); border-bottom:1px solid var(--ligne); }
-.vigilance li::before{ content:''; position:absolute; left:0; top:1.05em; width:7px; height:7px; border-radius:50%; border:1px solid var(--ligne-forte); }
-.vigilance .fin{ margin-top:18px; margin-bottom:0; font-size:.86rem; color:var(--gris-faible); }
-
-/* ═══════════ RÉSERVATION ═══════════ */
-/* Le calendrier veut de la place, la colonne de contact s'en contente de
-   peu. Un flex qui passe à la ligne garde ce rapport tant que les deux
-   tiennent côte à côte, puis les empile — sans qu'aucune largeur d'écran
-   soit nommée : c'est la place disponible qui tranche. */
-.resa{ display:flex; flex-wrap:wrap; gap:var(--e4); align-items:flex-start; }
-.resa > .cal-shell{ flex:3 1 24rem; }
-.resa > .resa-aside{ flex:1 1 15rem; }
-
-.cal-shell{ position:relative; border:1px solid var(--ligne); background:var(--blanc); }
-.cal-widget{ position:relative; z-index:1; min-height:580px; width:100%; }
-.cal-repli{
-  position:absolute; inset:0; z-index:2;
-  display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
-  gap:16px; padding:clamp(24px,3vw,40px); background:var(--blanc);
-}
-.cal-repli.is-done{ opacity:0; visibility:hidden; }
-.cal-repli p{ font-size:.86rem; color:var(--gris-faible); }
-
-.contacts{ border-top:1px solid var(--ligne); }
-.contacts > a, .contacts > div{
-  padding:15px 0;
-  display:flex; align-items:baseline; justify-content:space-between; gap:14px;
-  border-bottom:1px solid var(--ligne);
-}
-.contacts > a{ transition:padding-left .22s var(--ease); }
-.contacts > a:hover{ padding-left:6px; }
-.contacts span{ font-size:.8rem; color:var(--gris-faible); flex:none; }
-.contacts b{ font-weight:400; font-size:.92rem; }
-
-/* L'adresse est écrite en toutes lettres, et non plus cachée derrière un
-   « Écrire → ». Un lien mailto: ne fait rien tant que le visiteur n'a pas
-   de logiciel de courrier configuré — cas courant sur ordinateur, et
-   silencieux : on clique, rien ne se passe. Affichée, l'adresse reste
-   recopiable même quand le lien ne s'ouvre pas.
-
-   Elle peut être plus longue que la colonne : on l'autorise à se couper
-   plutôt qu'à déborder. */
-.contacts .mail{ flex-wrap:wrap; }
-.contacts .mail a{ font-size:.92rem; overflow-wrap:anywhere; }
-.contacts .mail a:hover{ text-decoration:underline; }
-
-.copier{
-  flex:none; margin-left:auto;
-  padding:5px 11px;
-  border:1px solid var(--ligne-forte); border-radius:var(--rayon);
-  background:transparent; color:var(--encre);
-  font-family:inherit; font-size:.76rem; cursor:pointer;
-  transition:background .2s var(--ease), color .2s var(--ease);
-}
-.copier:hover{ background:var(--encre); color:var(--blanc); }
-.copier[data-fait]{ background:var(--encre); color:var(--blanc); }
-
-.infos{ margin-top:26px; }
-.infos p{ font-size:.88rem; color:var(--gris); margin-bottom:11px; }
-.infos p:last-child{ margin-bottom:0; }
-.infos strong{ color:var(--encre); font-weight:500; }
-
-/* ═══════════ PIED ═══════════ */
-footer{ background:var(--papier); padding:clamp(52px,6vw,80px) 0 40px; }
-.pied{ display:flex; flex-wrap:wrap; gap:var(--e5); }
-.pied-marque{ flex:1.6 1 18rem; }
-.pied > nav{ flex:1 1 11rem; }
-.pied h4{ font-size:.82rem; color:var(--gris-faible); font-weight:400; margin-bottom:14px; }
-.pied ul{ display:grid; gap:9px; }
-.pied a{ font-size:.9rem; transition:color .22s var(--ease); }
-.pied a:hover{ color:var(--gris-faible); }
-.pied-marque p{ color:var(--gris); font-size:.9rem; margin-top:12px; max-width:34ch; }
-
-.cgv{ margin-top:48px; padding-top:26px; border-top:1px solid var(--ligne); }
-.cgv h4{ font-size:.82rem; color:var(--gris-faible); font-weight:400; margin-bottom:14px; }
-.cgv p{ font-size:.82rem; color:var(--gris-faible); margin-bottom:9px; max-width:82ch; }
-.cgv strong{ color:var(--gris); font-weight:500; }
-.bas{ margin-top:28px; font-size:.78rem; color:var(--gris-faible); }
-
-/* WhatsApp flottant */
-.wa{
-  position:fixed; right:16px; bottom:16px; z-index:90;
-  display:inline-flex; align-items:center; gap:8px;
-  padding:11px 17px 11px 14px;
-  border:1px solid var(--encre);
-  background:var(--blanc); color:var(--encre);
-  font-size:.84rem;
-  transition:background .22s var(--ease), color .22s var(--ease);
-}
-.wa:hover{ background:var(--encre); color:var(--blanc); }
-.wa svg{ width:16px; height:16px; fill:currentColor; flex:none; }
-@media (max-width:560px){ .wa{ padding:12px; } .wa span{ display:none; } }
-
-/* Entrées discrètes — jamais d'élément qui reste invisible sans JS. */
-.js .up{ opacity:0; transform:translateY(14px); transition:opacity .6s var(--ease), transform .6s var(--ease); }
-.js .up.vu{ opacity:1; transform:none; }
-
-@media (prefers-reduced-motion:reduce){
-  html{ scroll-behavior:auto; }
-  *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; transition-delay:0s !important; }
-  .js .up{ opacity:1 !important; transform:none !important; }
-}
-
-@media print{
-  .js .up{ opacity:1 !important; transform:none !important; }
-  header, .wa{ display:none; }
-}
-
-@media (prefers-contrast:more){
-  :root{ --gris:#3A3A34; --gris-faible:#46463F; --ligne:rgba(20,20,15,.34); }
-}
-
-</style>
-
-<script>document.documentElement.classList.add('js');</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Axium.Perform | Massage sportif, relaxation et hijama à Genève">
+<meta property="og:description" content="Récupération et performance, par un praticien lui-même athlète de demi-fond. Réservation en ligne.">
+<meta property="og:url" content="https://axium-perform.github.io/axium-perform/">
 </head>
 <body>
 
-<a class="skip-link" href="#contenu">Aller au contenu</a>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
-<div class="annonce">
-  <div class="wrap">
-    <p>Genève — sur rendez-vous <span>· Annulation gratuite jusqu'à 24h avant</span></p>
-  </div>
-</div>
-
-<header>
-  <div class="wrap hd">
-    <a class="logo" href="#contenu" aria-label="Axium.Perform, haut de page">
-      <span class="logo-nom">Axium</span><span class="logo-filet" aria-hidden="true"></span><span class="logo-qualif">Perform<br>Genève</span>
-    </a>
-
-    <nav class="nav" aria-label="Navigation principale">
+<header class="entete">
+  <div class="conteneur entete__in">
+    <a class="entete__logo" href="#haut"><img src="logo-axium.svg" alt="Axium.Perform" width="240" height="100"></a>
+    <nav class="entete__nav" aria-label="Navigation principale">
       <a href="#prestations">Prestations</a>
       <a href="#praticien">Le praticien</a>
       <a href="#seance">La séance</a>
       <a href="#questions">Questions</a>
     </nav>
-
-    <a class="btn btn--plein btn--s" href="#reserver">Réserver</a>
-
-    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mob">
-      <i></i><i></i><i></i>
-    </button>
+    <a class="btn btn--noir btn--petit" href="#reserver"><span class="point" aria-hidden="true"></span>Réserver</a>
+    <button class="rond menu-bouton" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><svg class="ouvre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg><svg class="ferme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 </header>
-
-<div class="mob" id="mob">
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu">
   <a href="#prestations">Prestations</a>
   <a href="#praticien">Le praticien</a>
   <a href="#seance">La séance</a>
   <a href="#questions">Questions</a>
-  <a class="btn btn--plein" href="#reserver">Réserver une séance</a>
-</div>
+  <a href="#reserver">Contact</a>
+  <a class="btn btn--noir" href="#reserver"><span class="point" aria-hidden="true"></span>Réserver une séance</a>
+</nav>
 
 <main id="contenu">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-media" aria-hidden="true">
-      <img src="sevann-1600.webp" srcset="sevann-1200.webp 1200w, sevann-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="" decoding="async">
-    </div>
-    <div class="wrap">
-      <div class="hero-in">
-        <p class="eyebrow" style="color:#FFFFFF">Genève — massage &amp; hijama</p>
+  <!-- Héros : la signature s'écrit au chargement, une seule fois -->
+  <section class="hero" id="haut">
+    <div class="conteneur hero__grille">
+      <div class="hero__texte">
+        <svg class="signature" viewBox="-47 -285 962 401" role="img" aria-label="Axium.Perform"><defs><mask id="sig-A" maskUnits="userSpaceOnUse" x="-47" y="-285" width="962" height="401"><path d="M-18,10 2,-20 5,-27 27,-61 31,-70 39,-82 44,-93 46,-95 51,-105 53,-107 58,-118 60,-120 71,-141 79,-153 83,-162 85,-164 89,-172 97,-184 101,-193 118,-219 121,-226 148,-264 142,-233 137,-215 129,-175 126,-166 126,-163 121,-145 118,-128 115,-119 109,-88 104,-70 104,-67 99,-46 99,-41 97,-34 97,-27 96,-25 96,-8 99,-2 105,2 110,2 114,-0 132,-16" pathLength="1" style="--d:0.33s;--t:0.20s"/></mask><mask id="sig-barre" maskUnits="userSpaceOnUse" x="-47" y="-285" width="962" height="401"><path d="M-33,-92 -23,-93 -16,-95 -11,-95 -4,-97 15,-99 22,-101 29,-101 39,-103 65,-105 67,-106 77,-106 79,-107 86,-107 89,-108 98,-108 101,-109 108,-109 110,-110 118,-110 120,-111 127,-111 129,-112 144,-113 146,-114 153,-114 163,-116 170,-116 172,-117 183,-118" pathLength="1" style="--d:0.14s;--t:0.56s"/></mask><mask id="sig-xium" maskUnits="userSpaceOnUse" x="-47" y="-285" width="962" height="401"><path d="M132,-16 154,-50 161,-63 186,-100 187,-99 193,-68 195,-64 195,-61 197,-57 197,-54 199,-50 201,-41 207,-25 209,-15 216,-3 223,-1 232,0 238,-9 242,-18 244,-20 258,-44 260,-46 264,-55 272,-67 277,-78 279,-80 292,-104 287,-92 286,-87 281,-76 281,-74 277,-65 273,-51 262,-22 261,-17 261,-7 263,-3 266,0 269,1 271,1 279,-5 280,-7 284,-10 291,-20 299,-29 320,-61 323,-68 325,-70 334,-86 340,-94 341,-97 339,-90 331,-73 331,-70 325,-57 325,-55 322,-48 322,-45 319,-39 319,-36 316,-29 313,-15 314,-8 317,-2 323,2 326,2 336,-4 354,-24 375,-56 379,-64 381,-66 385,-75 398,-95 400,-100 398,-93 390,-76 380,-51 380,-49 371,-24 369,-14 370,-7 374,-1 378,1 381,1 389,-4 390,-6 394,-9 402,-18 411,-30 414,-36 421,-46 449,-97 447,-90 435,-61 435,-59 430,-48 430,-45 422,-25 422,-23 414,-0 421,-15 424,-19 438,-49 455,-76 471,-94 483,-101 493,-101 497,-98 500,-92 500,-75 497,-63 481,-23 481,-20 478,-14 478,-11 476,-7 474,1 487,-27 487,-30 500,-55 508,-67 523,-86 532,-94 539,-97 549,-97 553,-95 557,-84 557,-76 556,-74 555,-65 546,-45 536,-13 536,-6 537,-3 538,-1 542,2 549,4 566,4 568,3 573,3 592,-1 611,-3 613,-4 618,-4 620,-5 625,-5 627,-6 632,-6 634,-7 639,-7 641,-8 646,-8 663,-11 668,-11 675,-13 687,-14 689,-15 694,-15 696,-16 701,-16 703,-17 708,-17 710,-18 715,-18 769,-26" pathLength="1" style="--d:0.98s;--t:0.76s"/></mask><mask id="sig-x2" maskUnits="userSpaceOnUse" x="-47" y="-285" width="962" height="401"><path d="M281,-112 273,-106 272,-104 266,-100 259,-93 253,-89 252,-87 239,-76 233,-72 230,-68 220,-61 219,-59 211,-53 210,-51 200,-44 197,-40 191,-36 178,-25 177,-23 171,-19 168,-15 158,-8 155,-4 149,0 148,2 142,6 136,12" pathLength="1" style="--d:0.14s;--t:1.81s"/></mask><mask id="sig-paraphe" maskUnits="userSpaceOnUse" x="-47" y="-285" width="962" height="401"><path d="M498,-160 572,-181 608,-188 622,-190 629,-190 631,-191 648,-192 650,-193 665,-193 667,-194 720,-194 722,-193 737,-193 739,-192 756,-191 758,-190 770,-189 777,-187 782,-187 810,-180 835,-170 856,-160 862,-156 875,-145 881,-137 888,-125 888,-122 891,-116 891,-113 893,-109 894,-94 895,-92 894,-87 894,-78 891,-66 879,-40 861,-14 859,-13 856,-9 840,6 839,8 827,17 793,39 780,45 778,47 770,51 759,56 756,56 743,62 697,76 685,78 681,80 678,80 667,83 652,86 648,86 641,88 636,88 634,89 629,89 612,92 605,92 603,93 581,94 579,95 545,96 543,97 490,97 488,96 473,96 471,95 461,95 452,93 445,93 423,89 407,85 390,77 386,74 380,66 375,62" pathLength="1" style="--d:0.56s;--t:2.03s"/></mask></defs><g fill="currentColor"><path d="M-20.9,8.0 -18.5,3.8 -15.6,-1.4 -6.4,-19.8 -2.4,-27.2 14.5,-54.7 24.2,-71.1 34.9,-89.8 65.9,-145.4 84.5,-177.6 96.7,-198.4 108.5,-218.0 118.8,-234.4 127,-246.5 142.4,-268.0 153.8,-260.0 139.2,-239.5 132.5,-229.7 124.2,-216.8 114.2,-200.5 100.8,-177.8 78.6,-139.5 69.8,-123.9 48.3,-85.0 38.2,-67.2 29.6,-52.6 18.9,-35.1 11.9,-23.9 8.6,-18.9 4.3,-13.1 -8.3,3.1 -11.8,8.0 -14.4,12.0ZM-13.8,10.0 -13.8,10.7 -14,11.3 -14.3,11.9 -14.7,12.5 -15.2,12.9 -15.7,13.3 -16.3,13.6 -17,13.8 -17.6,13.9 -18.3,13.8 -19,13.6 -19.6,13.3 -20.1,12.9 -20.6,12.5 -21,11.9 -21.3,11.3 -21.4,10.7 -21.5,10.0 -21.4,9.3 -21.3,8.7 -21,8.1 -20.6,7.5 -20.1,7.1 -19.6,6.7 -19,6.4 -18.3,6.2 -17.6,6.1 -17,6.2 -16.3,6.4 -15.7,6.7 -15.2,7.1 -14.7,7.5 -14.3,8.1 -14,8.7 -13.8,9.3ZM155.1,-264.0 155,-262.8 154.7,-261.6 154.2,-260.5 153.5,-259.5 152.6,-258.6 151.6,-257.9 150.5,-257.4 149.3,-257.1 148.1,-257.0 146.9,-257.1 145.7,-257.4 144.6,-257.9 143.6,-258.6 142.7,-259.5 142,-260.5 141.5,-261.6 141.2,-262.8 141.1,-264.0 141.2,-265.2 141.5,-266.4 142,-267.5 142.7,-268.5 143.6,-269.4 144.6,-270.1 145.7,-270.6 146.9,-270.9 148.1,-271.0 149.3,-270.9 150.5,-270.6 151.6,-270.1 152.6,-269.4 153.5,-268.5 154.2,-267.5 154.7,-266.4 155,-265.2ZM154.9,-262.5 144.8,-215.6 139.4,-190.9 123.6,-123.1 109.6,-61.2 106.2,-44.9 104.9,-36.9 104.1,-31.2 102.7,-17.2 102.6,-14.0 102.7,-11.1 103,-8.9 103.6,-7.3 104.7,-6.1 105.6,-5.4 106.4,-5.0 107.4,-4.7 108.1,-4.8 109.7,-5.6 112,-7.1 115.4,-9.9 124.3,-17.9 127.8,-20.8 135.9,-11.2 131.9,-7.7 122.3,1.6 119.2,4.3 116.7,6.0 113.7,7.7 111.9,8.4 109.9,8.9 107.9,9.1 105.8,9.0 103.8,8.7 101.8,8.2 100,7.4 98.4,6.5 96.8,5.5 95.4,4.3 94.1,3.1 92.8,1.6 91.8,0.1 90.8,-1.5 90.1,-3.2 89.6,-4.9 89.2,-6.6 88.7,-9.8 88.6,-14.1 89,-20.6 90.5,-35.3 92,-45.1 94.4,-57.0 97.2,-70.0 109.9,-126.2 125.7,-194.0 131.1,-218.6 141.2,-265.5ZM155.1,-264.0 155,-262.8 154.7,-261.6 154.2,-260.5 153.5,-259.5 152.6,-258.6 151.6,-257.9 150.5,-257.4 149.3,-257.1 148.1,-257.0 146.9,-257.1 145.7,-257.4 144.6,-257.9 143.6,-258.6 142.7,-259.5 142,-260.5 141.5,-261.6 141.2,-262.8 141.1,-264.0 141.2,-265.2 141.5,-266.4 142,-267.5 142.7,-268.5 143.6,-269.4 144.6,-270.1 145.7,-270.6 146.9,-270.9 148.1,-271.0 149.3,-270.9 150.5,-270.6 151.6,-270.1 152.6,-269.4 153.5,-268.5 154.2,-267.5 154.7,-266.4 155,-265.2ZM138.1,-16.0 138,-14.9 137.7,-13.8 137.3,-12.9 136.6,-12.0 135.9,-11.2 135,-10.5 134,-10.1 132.9,-9.8 131.8,-9.7 130.7,-9.8 129.7,-10.1 128.7,-10.5 127.8,-11.2 127,-12.0 126.4,-12.8 125.9,-13.8 125.6,-14.9 125.5,-16.0 125.6,-17.1 125.9,-18.2 126.4,-19.2 127,-20.0 127.8,-20.8 128.7,-21.5 129.7,-21.9 130.7,-22.2 131.8,-22.3 132.9,-22.2 134,-21.9 135,-21.5 135.9,-20.8 136.6,-20.0 137.3,-19.1 137.7,-18.2 138,-17.1Z" mask="url(#sig-A)"/><path d="M-32.9,-94.8 -28.2,-95.6 -22.4,-97.0 -2.7,-102.9 2,-104.1 6.7,-105.2 10.3,-105.9 23.4,-107.8 42.7,-110.2 66.7,-112.6 94.2,-115.1 101.3,-115.6 118.1,-116.3 147,-116.8 159,-117.1 172.2,-117.8 182.9,-118.8 183,-117.2 173.6,-115.9 164.2,-114.2 153.6,-112.1 131.2,-107.2 120.5,-105.0 111,-103.2 101.5,-101.8 95.5,-101.1 63.2,-98.2 44.2,-96.3 31.2,-94.7 11.2,-91.9 7.6,-91.5 -0.7,-90.9 -21.3,-90.3 -27.3,-89.8 -32.1,-89.2Z" mask="url(#sig-barre)"/><path d="M125.9,-19.8 153.7,-63.3 180.6,-103.9 192.2,-96.1 165.4,-55.7 137.7,-12.2ZM138.8,-16.0 138.7,-14.8 138.4,-13.6 137.9,-12.5 137.2,-11.5 136.3,-10.6 135.3,-9.9 134.2,-9.4 133,-9.1 131.8,-9.0 130.6,-9.1 129.4,-9.4 128.3,-9.9 127.3,-10.6 126.5,-11.5 125.8,-12.5 125.2,-13.6 124.9,-14.8 124.8,-16.0 124.9,-17.2 125.2,-18.4 125.8,-19.5 126.5,-20.5 127.3,-21.4 128.3,-22.1 129.4,-22.6 130.6,-22.9 131.8,-23.0 133,-22.9 134.2,-22.6 135.3,-22.1 136.3,-21.4 137.2,-20.5 137.9,-19.5 138.4,-18.4 138.7,-17.2ZM193.4,-100.0 193.3,-98.8 193,-97.6 192.5,-96.5 191.8,-95.5 190.9,-94.6 189.9,-93.9 188.8,-93.4 187.6,-93.1 186.4,-93.0 185.2,-93.1 184,-93.4 182.9,-93.9 181.9,-94.6 181,-95.5 180.3,-96.5 179.8,-97.6 179.5,-98.8 179.4,-100.0 179.5,-101.2 179.8,-102.4 180.3,-103.5 181,-104.5 181.9,-105.4 182.9,-106.1 184,-106.6 185.2,-106.9 186.4,-107.0 187.6,-106.9 188.8,-106.6 189.9,-106.1 190.9,-105.4 191.8,-104.5 192.5,-103.5 193,-102.4 193.3,-101.2ZM193.2,-101.5 198.6,-76.9 200.2,-70.1 202.3,-62.1 207,-46.2 212.2,-30.3 215.6,-18.7 217.3,-13.7 218.4,-11.4 219.1,-10.2 219.8,-9.5 220.7,-8.9 221.8,-8.6 223.3,-8.2 230.1,-7.4 233.2,-6.9 230.8,6.9 228.2,6.4 222.1,5.7 219.2,5.2 215.9,4.2 214.2,3.5 212.5,2.5 211,1.4 209.6,0.1 207.3,-2.7 206.4,-4.1 205,-6.9 203.9,-9.5 202.5,-13.4 199.2,-24.9 193.9,-40.9 189.1,-57.2 186.9,-65.5 185.2,-72.6 179.6,-98.5ZM193.4,-100.0 193.3,-98.8 193,-97.6 192.5,-96.5 191.8,-95.5 190.9,-94.6 189.9,-93.9 188.8,-93.4 187.6,-93.1 186.4,-93.0 185.2,-93.1 184,-93.4 182.9,-93.9 181.9,-94.6 181,-95.5 180.3,-96.5 179.8,-97.6 179.5,-98.8 179.4,-100.0 179.5,-101.2 179.8,-102.4 180.3,-103.5 181,-104.5 181.9,-105.4 182.9,-106.1 184,-106.6 185.2,-106.9 186.4,-107.0 187.6,-106.9 188.8,-106.6 189.9,-106.1 190.9,-105.4 191.8,-104.5 192.5,-103.5 193,-102.4 193.3,-101.2ZM239,0.0 238.9,1.2 238.6,2.4 238.1,3.5 237.4,4.5 236.5,5.4 235.5,6.1 234.4,6.6 233.2,6.9 232,7.0 230.8,6.9 229.6,6.6 228.5,6.1 227.5,5.4 226.6,4.5 225.9,3.5 225.4,2.4 225.1,1.2 225,0.0 225.1,-1.2 225.4,-2.4 225.9,-3.5 226.6,-4.5 227.5,-5.4 228.5,-6.1 229.6,-6.6 230.8,-6.9 232,-7.0 233.2,-6.9 234.4,-6.6 235.5,-6.1 236.5,-5.4 237.4,-4.5 238.1,-3.5 238.6,-2.4 238.9,-1.2ZM226,-3.6 246.9,-38.6 256.6,-55.1 266.6,-72.7 285.7,-107.4 298,-100.6 278.8,-65.9 268.7,-48.1 259,-31.4 238,3.6ZM239,0.0 238.9,1.2 238.6,2.4 238.1,3.5 237.4,4.5 236.5,5.4 235.5,6.1 234.4,6.6 233.2,6.9 232,7.0 230.8,6.9 229.6,6.6 228.5,6.1 227.5,5.4 226.6,4.5 225.9,3.5 225.4,2.4 225.1,1.2 225,0.0 225.1,-1.2 225.4,-2.4 225.9,-3.5 226.6,-4.5 227.5,-5.4 228.5,-6.1 229.6,-6.6 230.8,-6.9 232,-7.0 233.2,-6.9 234.4,-6.6 235.5,-6.1 236.5,-5.4 237.4,-4.5 238.1,-3.5 238.6,-2.4 238.9,-1.2ZM298.9,-104.0 298.7,-102.8 298.4,-101.6 297.9,-100.5 297.2,-99.5 296.4,-98.6 295.4,-97.9 294.2,-97.4 293.1,-97.1 291.9,-97.0 290.6,-97.1 289.5,-97.4 288.4,-97.9 287.4,-98.6 286.5,-99.5 285.8,-100.5 285.3,-101.6 285,-102.8 284.9,-104.0 285,-105.2 285.3,-106.4 285.8,-107.5 286.5,-108.5 287.4,-109.4 288.4,-110.1 289.5,-110.6 290.6,-110.9 291.9,-111.0 293.1,-110.9 294.2,-110.6 295.4,-110.1 296.4,-109.4 297.2,-108.5 297.9,-107.5 298.4,-106.4 298.7,-105.2ZM298.4,-101.6 284.2,-63.4 277.2,-43.0 271.4,-27.2 269.2,-20.8 267.9,-15.7 267.5,-12.2 267.6,-10.8 267.9,-9.4 268.7,-7.4 269.6,-6.0 269.4,-5.9 269,-6.1 271.5,-8.1 274.5,-11.0 277.6,-14.3 281.3,-18.6 291,-30.5 296.4,-38.0 301.7,-45.8 307.4,-54.8 327.8,-88.6 335.4,-100.7 347.2,-93.3 339.2,-80.3 321.8,-51.5 314,-39.2 310,-33.1 305.8,-27.0 302.1,-22.0 298.2,-17.2 291.3,-8.7 286.3,-3.0 281.6,1.6 278.2,4.5 275.2,6.4 273.2,7.3 270.9,7.9 268.3,8.0 265.8,7.6 263.4,6.6 261.4,5.3 259.7,3.8 258.4,2.3 257.3,0.8 255.7,-2.3 254.5,-5.5 253.8,-8.8 253.5,-12.1 253.6,-13.7 253.9,-16.8 254.5,-19.6 255.4,-23.5 257.8,-30.7 264,-47.7 268.2,-60.1 271.5,-69.3 285.3,-106.4ZM298.9,-104.0 298.7,-102.8 298.4,-101.6 297.9,-100.5 297.2,-99.5 296.4,-98.6 295.4,-97.9 294.2,-97.4 293.1,-97.1 291.9,-97.0 290.6,-97.1 289.5,-97.4 288.4,-97.9 287.4,-98.6 286.5,-99.5 285.8,-100.5 285.3,-101.6 285,-102.8 284.9,-104.0 285,-105.2 285.3,-106.4 285.8,-107.5 286.5,-108.5 287.4,-109.4 288.4,-110.1 289.5,-110.6 290.6,-110.9 291.9,-111.0 293.1,-110.9 294.2,-110.6 295.4,-110.1 296.4,-109.4 297.2,-108.5 297.9,-107.5 298.4,-106.4 298.7,-105.2ZM348.3,-97.0 348.2,-95.8 347.9,-94.6 347.4,-93.5 346.7,-92.5 345.8,-91.6 344.8,-90.9 343.7,-90.4 342.5,-90.1 341.3,-90.0 340.1,-90.1 338.9,-90.4 337.8,-90.9 336.8,-91.6 335.9,-92.5 335.2,-93.5 334.7,-94.6 334.4,-95.8 334.3,-97.0 334.4,-98.2 334.7,-99.4 335.2,-100.5 335.9,-101.5 336.8,-102.4 337.8,-103.1 338.9,-103.6 340.1,-103.9 341.3,-104.0 342.5,-103.9 343.7,-103.6 344.8,-103.1 345.8,-102.4 346.7,-101.5 347.4,-100.5 347.9,-99.4 348.2,-98.2ZM347.8,-94.5 336.2,-65.5 332.4,-55.6 330.1,-49.0 324.6,-31.9 321.9,-23.1 321.2,-19.9 320.6,-16.8 320.3,-14.1 320.4,-11.8 321,-9.7 322,-7.6 323.3,-6.0 324.5,-4.9 327.2,-6.5 329.5,-8.3 332.7,-11.1 335.8,-14.3 340.5,-19.4 346.6,-26.5 352.2,-33.7 358.1,-42.4 365.6,-54.4 386.6,-90.6 394.4,-103.7 406.4,-96.3 398.7,-83.6 381.9,-54.5 375.7,-44.1 371.2,-36.8 367.1,-30.6 363.6,-25.5 359.8,-20.5 354.2,-13.8 347.7,-6.4 342.3,-1.0 338.4,2.5 335,5.1 332.3,6.8 330.7,7.6 328.8,8.3 326.7,8.8 324.5,9.1 322.2,8.9 320,8.3 317.9,7.4 316.1,6.3 314.6,5.1 313.3,3.8 311,1.1 310.1,-0.3 308.6,-3.2 307.4,-6.2 307,-7.8 306.6,-9.5 306.3,-12.8 306.6,-17.3 307.5,-22.8 309.1,-29.1 311.2,-36.2 317.6,-55.7 322.3,-68.3 334.8,-99.5ZM348.3,-97.0 348.2,-95.8 347.9,-94.6 347.4,-93.5 346.7,-92.5 345.8,-91.6 344.8,-90.9 343.7,-90.4 342.5,-90.1 341.3,-90.0 340.1,-90.1 338.9,-90.4 337.8,-90.9 336.8,-91.6 335.9,-92.5 335.2,-93.5 334.7,-94.6 334.4,-95.8 334.3,-97.0 334.4,-98.2 334.7,-99.4 335.2,-100.5 335.9,-101.5 336.8,-102.4 337.8,-103.1 338.9,-103.6 340.1,-103.9 341.3,-104.0 342.5,-103.9 343.7,-103.6 344.8,-103.1 345.8,-102.4 346.7,-101.5 347.4,-100.5 347.9,-99.4 348.2,-98.2ZM407.4,-100.0 407.3,-98.8 407,-97.6 406.5,-96.5 405.8,-95.5 404.9,-94.6 403.9,-93.9 402.8,-93.4 401.6,-93.1 400.4,-93.0 399.2,-93.1 398,-93.4 396.9,-93.9 395.9,-94.6 395,-95.5 394.3,-96.5 393.8,-97.6 393.5,-98.8 393.4,-100.0 393.5,-101.2 393.8,-102.4 394.3,-103.5 395,-104.5 395.9,-105.4 396.9,-106.1 398,-106.6 399.2,-106.9 400.4,-107.0 401.6,-106.9 402.8,-106.6 403.9,-106.1 404.9,-105.4 405.8,-104.5 406.5,-103.5 407,-102.4 407.3,-101.2ZM406.9,-97.4 393.5,-65.2 389.1,-54.2 386.3,-46.6 378.7,-24.1 377.5,-19.8 376.8,-16.8 376.5,-14.0 376.4,-12.4 376.6,-11.0 377.2,-9.0 377.9,-7.7 379.2,-6.0 379.1,-6.0 381.8,-7.8 384.1,-9.7 387.2,-12.6 390.4,-15.9 395,-21.1 399.4,-26.3 404.7,-33.7 410.4,-42.5 415.8,-51.7 435.6,-87.3 443.3,-100.6 455.3,-93.4 447.8,-80.4 432.1,-52.1 426.1,-41.5 422.3,-35.2 418.4,-29.0 414.2,-22.8 411.2,-18.7 405.6,-11.9 399.8,-5.4 395.2,-0.9 391.1,2.7 387.4,5.3 384.2,7.0 382.1,7.6 379.8,8.0 377.4,7.9 375.1,7.4 372.9,6.5 371,5.3 369.4,3.9 368.1,2.5 366,-0.4 365.1,-1.9 363.8,-5.0 362.9,-8.2 362.6,-9.9 362.4,-13.2 362.8,-17.8 363.9,-23.2 365.7,-29.3 374.3,-54.6 379.6,-68.3 393.9,-102.6ZM407.4,-100.0 407.3,-98.8 407,-97.6 406.5,-96.5 405.8,-95.5 404.9,-94.6 403.9,-93.9 402.8,-93.4 401.6,-93.1 400.4,-93.0 399.2,-93.1 398,-93.4 396.9,-93.9 395.9,-94.6 395,-95.5 394.3,-96.5 393.8,-97.6 393.5,-98.8 393.4,-100.0 393.5,-101.2 393.8,-102.4 394.3,-103.5 395,-104.5 395.9,-105.4 396.9,-106.1 398,-106.6 399.2,-106.9 400.4,-107.0 401.6,-106.9 402.8,-106.6 403.9,-106.1 404.9,-105.4 405.8,-104.5 406.5,-103.5 407,-102.4 407.3,-101.2ZM456.3,-97.0 456.2,-95.8 455.9,-94.6 455.4,-93.5 454.7,-92.5 453.8,-91.6 452.8,-90.9 451.7,-90.4 450.5,-90.1 449.3,-90.0 448.1,-90.1 446.9,-90.4 445.8,-90.9 444.8,-91.6 443.9,-92.5 443.2,-93.5 442.7,-94.6 442.4,-95.8 442.3,-97.0 442.4,-98.2 442.7,-99.4 443.2,-100.5 443.9,-101.5 444.8,-102.4 445.8,-103.1 446.9,-103.6 448.1,-103.9 449.3,-104.0 450.5,-103.9 451.7,-103.6 452.8,-103.1 453.8,-102.4 454.7,-101.5 455.4,-100.5 455.9,-99.4 456.2,-98.2ZM455.8,-94.5 443.6,-63.2 437.8,-47.6 431.8,-30.7 420.6,2.3 407.4,-2.3 418.6,-35.3 424.6,-52.4 430.6,-68.2 442.8,-99.5ZM456.3,-97.0 456.2,-95.8 455.9,-94.6 455.4,-93.5 454.7,-92.5 453.8,-91.6 452.8,-90.9 451.7,-90.4 450.5,-90.1 449.3,-90.0 448.1,-90.1 446.9,-90.4 445.8,-90.9 444.8,-91.6 443.9,-92.5 443.2,-93.5 442.7,-94.6 442.4,-95.8 442.3,-97.0 442.4,-98.2 442.7,-99.4 443.2,-100.5 443.9,-101.5 444.8,-102.4 445.8,-103.1 446.9,-103.6 448.1,-103.9 449.3,-104.0 450.5,-103.9 451.7,-103.6 452.8,-103.1 453.8,-102.4 454.7,-101.5 455.4,-100.5 455.9,-99.4 456.2,-98.2ZM421,0.0 420.9,1.2 420.6,2.4 420.1,3.5 419.4,4.5 418.5,5.4 417.5,6.1 416.4,6.6 415.2,6.9 414,7.0 412.8,6.9 411.6,6.6 410.5,6.1 409.5,5.4 408.6,4.5 407.9,3.5 407.4,2.4 407.1,1.2 407,0.0 407.1,-1.2 407.4,-2.4 407.9,-3.5 408.6,-4.5 409.5,-5.4 410.5,-6.1 411.6,-6.6 412.8,-6.9 414,-7.0 415.2,-6.9 416.4,-6.6 417.5,-6.1 418.5,-5.4 419.4,-4.5 420.1,-3.5 420.6,-2.4 420.9,-1.2ZM407.8,-3.2 413.1,-13.8 426.7,-42.0 430.6,-49.6 433.5,-55.0 437.3,-61.5 441.4,-67.8 448.4,-77.7 454.3,-85.6 459.9,-92.4 464.3,-97.2 468.3,-100.8 471.8,-103.5 474.5,-105.1 475.9,-105.8 477.4,-106.4 480.4,-107.3 483.5,-108.0 485.1,-108.2 488.3,-108.3 489.9,-108.2 493.3,-107.7 495.1,-107.2 496.9,-106.5 498.8,-105.6 500.5,-104.4 502.1,-102.9 503.4,-101.2 504.4,-99.4 505.2,-97.7 506.2,-94.4 506.9,-89.9 507.2,-84.4 506.9,-77.8 506.4,-73.8 505.7,-69.8 504.7,-65.9 503.2,-61.0 500.3,-52.8 493.2,-34.9 491.1,-29.5 480.3,3.2 467,-1.2 477.9,-34.2 480.1,-40.0 486.7,-56.7 489.2,-63.2 490.9,-68.6 492.2,-73.8 492.6,-75.8 492.9,-79.0 493.2,-84.4 493,-88.4 492.4,-91.8 491.9,-93.2 491.4,-93.7 489.5,-94.2 488,-94.3 486.4,-94.2 484.8,-94.0 483.2,-93.6 481.7,-93.0 480.2,-92.2 477.3,-90.0 473.4,-86.5 469,-81.5 464.6,-76.1 459.1,-68.6 453,-59.9 450.4,-56.1 447.5,-51.2 441.9,-40.9 436.6,-30.4 424.6,-5.5 420.2,3.2ZM421,0.0 420.9,1.2 420.6,2.4 420.1,3.5 419.4,4.5 418.5,5.4 417.5,6.1 416.4,6.6 415.2,6.9 414,7.0 412.8,6.9 411.6,6.6 410.5,6.1 409.5,5.4 408.6,4.5 407.9,3.5 407.4,2.4 407.1,1.2 407,0.0 407.1,-1.2 407.4,-2.4 407.9,-3.5 408.6,-4.5 409.5,-5.4 410.5,-6.1 411.6,-6.6 412.8,-6.9 414,-7.0 415.2,-6.9 416.4,-6.6 417.5,-6.1 418.5,-5.4 419.4,-4.5 420.1,-3.5 420.6,-2.4 420.9,-1.2ZM480.6,1.0 480.5,2.2 480.2,3.4 479.7,4.5 479,5.5 478.1,6.4 477.1,7.1 476,7.6 474.9,7.9 473.6,8.0 472.4,7.9 471.2,7.6 470.1,7.1 469.1,6.4 468.3,5.5 467.6,4.5 467.1,3.4 466.7,2.2 466.6,1.0 466.7,-0.2 467.1,-1.4 467.6,-2.5 468.3,-3.5 469.1,-4.4 470.1,-5.1 471.2,-5.6 472.4,-5.9 473.6,-6.0 474.9,-5.9 476,-5.6 477.1,-5.1 478.1,-4.4 479,-3.5 479.7,-2.5 480.2,-1.4 480.5,-0.2ZM467.3,-2.0 472.4,-12.8 483.6,-38.0 487.3,-45.7 490.1,-51.3 493.7,-57.8 497,-63.2 500.5,-68.4 504.8,-74.4 510.1,-81.3 515.7,-88.0 521.1,-93.6 525.2,-97.2 528.8,-99.8 531.5,-101.3 532.9,-101.9 535.9,-103.0 537.4,-103.4 540.5,-104.0 542.1,-104.2 543.6,-104.2 546.9,-104.1 550.3,-103.6 552.1,-103.0 554,-102.3 555.8,-101.3 557.5,-100.0 559,-98.4 560.2,-96.7 561.2,-94.9 561.9,-93.2 562.4,-91.6 563.1,-88.5 563.5,-85.6 563.7,-82.7 563.7,-77.3 563.3,-72.0 562.6,-67.9 561.6,-63.9 560.4,-60.1 558.1,-54.2 551.5,-38.7 549,-32.3 548,-29.2 544.7,-17.8 543.3,-12.5 542.8,-8.9 542.8,-7.6 542.9,-6.7 543.4,-5.9 544.1,-5.3 545.2,-4.7 546.6,-4.1 550.2,-3.2 554,-2.7 558.1,-2.7 562.4,-3.0 571.6,-4.3 596.5,-8.5 626.2,-12.5 640.5,-14.3 653.7,-15.7 669.2,-17.2 714.7,-21.0 733.9,-22.7 753,-24.7 769.3,-26.8 769.6,-25.2 753.3,-22.6 735.6,-19.5 716.7,-15.8 659,-4.1 642.4,-1.1 628.2,1.3 597.4,5.5 572.6,9.7 562.6,11.0 557.3,11.4 554.5,11.4 551.7,11.2 547.4,10.5 543.2,9.5 540.3,8.4 537.2,6.9 535.7,5.9 534.2,4.7 532.8,3.3 531.6,1.6 530.5,-0.2 529.7,-2.0 529.2,-4.0 528.9,-5.9 528.8,-7.7 528.8,-9.4 529.1,-12.5 529.9,-16.6 531.2,-21.6 535,-34.5 536.2,-38.2 538.1,-42.9 544.2,-57.3 546.4,-62.6 548.1,-67.8 549.1,-71.7 549.6,-76.9 549.7,-81.1 549.5,-85.1 548.8,-88.2 548.4,-89.3 547.7,-89.8 545.5,-90.2 543.2,-90.2 541.5,-90.0 539.9,-89.6 538.4,-89.0 536.9,-88.3 533.9,-86.2 530,-82.7 526.1,-78.7 521,-72.6 516.1,-66.1 510,-57.5 507.5,-53.7 505.2,-49.8 502.5,-44.8 499.9,-39.6 494.9,-28.9 484.1,-4.8 479.9,4.0ZM480.6,1.0 480.5,2.2 480.2,3.4 479.7,4.5 479,5.5 478.1,6.4 477.1,7.1 476,7.6 474.9,7.9 473.6,8.0 472.4,7.9 471.2,7.6 470.1,7.1 469.1,6.4 468.3,5.5 467.6,4.5 467.1,3.4 466.7,2.2 466.6,1.0 466.7,-0.2 467.1,-1.4 467.6,-2.5 468.3,-3.5 469.1,-4.4 470.1,-5.1 471.2,-5.6 472.4,-5.9 473.6,-6.0 474.9,-5.9 476,-5.6 477.1,-5.1 478.1,-4.4 479,-3.5 479.7,-2.5 480.2,-1.4 480.5,-0.2Z" mask="url(#sig-xium)"/><path d="M282.8,-109.6 279.2,-106.4 275,-102.2 260.2,-86.2 256.8,-82.8 253.3,-79.5 177.6,-14.8 172.8,-11.1 167.9,-7.7 150.3,3.2 145.2,6.5 140.4,10.0 136.5,13.1 134.7,10.9 138.3,7.6 142.5,3.3 146.6,-1.2 155.9,-12.4 159.9,-16.9 164.1,-21.3 168.5,-25.4 244.3,-90.0 248.1,-93.0 252,-95.8 270.1,-107.8 275,-111.4 278.7,-114.4Z" mask="url(#sig-x2)"/><path d="M497.7,-162.0 502.3,-163.4 507.9,-165.5 513.4,-167.9 527.7,-174.6 532.2,-176.5 535.5,-177.8 540.1,-179.2 554.1,-183.2 570.5,-187.5 580,-189.7 588.4,-191.4 596.9,-193.0 605.3,-194.3 614.9,-195.7 625.7,-197.1 639,-198.5 648.7,-199.4 659.6,-200.2 672.9,-200.9 682.6,-201.2 692.4,-201.3 702.1,-201.2 711.8,-201.0 724,-200.4 734.9,-199.7 747,-198.6 756.7,-197.6 766.3,-196.3 776,-194.8 784.4,-193.3 792.9,-191.5 801.3,-189.4 809.6,-187.1 816.7,-184.7 823.6,-182.2 830.5,-179.6 839.6,-175.8 846.3,-172.7 853,-169.3 858.5,-166.2 862.8,-163.5 868.1,-159.8 872.2,-156.7 876.1,-153.2 879.9,-149.5 882.5,-146.5 885.8,-142.3 888,-138.9 890.6,-134.4 892.9,-129.7 895.4,-123.7 897.1,-118.8 898.8,-112.6 900.1,-106.2 901,-99.8 901.4,-94.7 901.5,-88.2 901.2,-81.7 900.5,-76.5 899.8,-72.6 898.2,-66.2 896.2,-60.1 893.8,-54.2 891.2,-48.4 887.8,-41.7 884.7,-36.3 881.4,-31.0 877.3,-24.7 872.9,-18.7 869.1,-13.8 864.3,-8.1 859.3,-2.5 854.1,2.9 849.6,7.2 843.1,12.9 837.3,17.6 831.4,22.1 824.5,27.2 818.4,31.3 811.1,36.0 803.8,40.4 796.4,44.7 788.9,48.8 782.4,52.2 773.6,56.6 765.7,60.1 760.1,62.4 752.1,65.6 742.9,69.0 733.7,72.1 724.4,75.0 713.9,78.1 704.6,80.7 695.2,83.2 681.1,86.6 662.1,90.9 652.6,92.7 641.8,94.6 628.6,96.5 617.7,97.9 608.1,98.9 597.2,99.8 586.4,100.6 574.3,101.2 559.8,101.7 547.8,101.9 536.9,102.0 524.8,101.8 511.5,101.4 499.4,100.8 489.8,100.1 477.8,99.1 466.9,97.9 458.6,96.8 446.6,94.9 434.8,92.7 426.5,91.0 418.3,89.1 411.3,87.2 404.4,84.9 399.9,83.2 395.5,81.1 392.3,79.4 389.3,77.2 387.4,75.7 384.8,73.1 378.4,65.9 375,62.4 375.8,61.6 378.5,64.2 385.7,72.3 388.2,74.7 390.1,76.2 393,78.1 395.1,79.3 398.3,80.7 402.7,82.4 407.3,83.9 414.2,85.7 422.4,87.4 429.4,88.6 438.9,89.9 447.2,90.9 459.1,91.9 467.4,92.5 477,92.8 486.5,93.0 498.4,93.0 508,92.8 519.9,92.4 533,91.7 555.6,90.1 573.5,88.6 591.3,86.8 606.6,85.2 620.8,83.4 631.4,82.0 644.2,80.0 654.7,78.1 664,76.2 687.1,70.8 705.5,66.0 714.6,63.4 723.7,60.6 738.3,55.7 747.1,52.5 754.8,49.5 760.2,47.2 767.7,43.9 779.2,38.1 786.5,34.2 793.6,30.2 799.7,26.6 806.7,22.2 813.5,17.7 820.2,13.0 825.9,8.8 831.3,4.5 837.5,-0.8 842.6,-5.5 847.5,-10.4 851.4,-14.6 856,-19.8 860.3,-25.3 863.8,-29.9 867.7,-35.6 871.4,-41.4 874.4,-46.4 877.6,-52.5 880,-57.6 882.2,-62.8 884.1,-68.1 885.6,-73.3 886.5,-77.6 887.2,-83.0 887.5,-86.3 887.6,-90.7 887.3,-96.2 886.7,-101.6 885.7,-107.1 884.1,-113.5 882.3,-118.8 880.2,-123.8 878.2,-127.8 876.1,-131.5 874.3,-134.2 871.7,-137.6 869.7,-140.0 865.8,-143.7 863.3,-145.9 858.9,-149.2 854.2,-152.3 849.4,-155.3 843.3,-158.5 838.1,-161.1 831.8,-163.9 825.3,-166.6 818.7,-169.1 812.1,-171.5 804.4,-174.0 797.7,-175.9 789.8,-177.8 777.1,-180.4 769,-181.8 759.7,-183.1 751.5,-184.1 742.1,-185.0 732.6,-185.8 723.2,-186.4 711.3,-187.0 701.9,-187.2 692.4,-187.3 682.9,-187.2 665.2,-186.5 649.8,-185.4 632.1,-183.7 616.8,-181.8 599.2,-179.2 586.5,-176.8 573.9,-173.9 561.2,-170.6 541.7,-165.1 537.1,-164.0 528.7,-162.6 509.4,-160.1 503.5,-159.1 498.8,-158.0Z" mask="url(#sig-paraphe)"/></g><circle class="sig-point" cx="325" cy="-162" r="11" style="--t:2.68s"/></svg>
+        <script>document.currentScript.previousElementSibling.classList.add('ecrit');</script>
         <h1>La récupération fait partie du travail.</h1>
-        <p>Massage sportif, relaxation et hijama. Une approche construite séance après séance autour de ce que votre corps a réellement encaissé.</p>
-        <div class="hero-actions">
-          <a class="btn btn--clair-plein" href="#reserver">Réserver une séance</a>
-          <a class="btn btn--clair" href="#prestations">Voir les prestations</a>
+        <p class="hero__intro">Massage sportif, relaxation et hijama à Genève, par un praticien lui‑même athlète de demi‑fond.</p>
+        <div class="hero__actions">
+          <a class="btn btn--noir" href="#reserver"><span class="point" aria-hidden="true"></span>Réserver une séance</a>
+          <a class="btn btn--contour" href="#prestations">Voir les tarifs</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <div class="mesure">
-  <div class="reperes grille">
-    <div class="repere"><b>Praticien athlète</b><span>Demi-fond — la fatigue connue de l'intérieur</span></div>
-    <div class="repere"><b>Deux méthodes</b><span>Massage et hijama, seules ou combinées</span></div>
-    <div class="repere"><b>Sportif ou non</b><span>Aucun niveau requis pour venir</span></div>
-  </div>
-  </div>
-
-  <!-- DÉCLARATION -->
-  <section class="declaration">
-    <div class="wrap">
-      <figure>
-        <blockquote>On ne progresse pas pendant l'effort. On progresse pendant ce qui suit.</blockquote>
-        <figcaption>Axium Perform — Genève</figcaption>
+      <figure class="hero__visuel">
+        <img src="anatomie-1400.webp" srcset="anatomie-1400.webp 1400w, anatomie-2800.webp 2800w" sizes="(min-width: 60rem) 46vw, 100vw" width="1400" height="906" alt="Illustration anatomique : un praticien masse les muscles postérieurs d'une personne allongée sur une table de massage." fetchpriority="high">
       </figure>
     </div>
   </section>
 
-  <!-- PRESTATIONS -->
-  <section id="prestations" class="sur-papier">
-    <div class="wrap mesure">
-      <p class="eyebrow up">Prestations</p>
-      <h2 class="up">Trois façons de récupérer</h2>
-      <p class="lede up">Le choix se fait ensemble au début de la séance, selon ce qui coince et ce que vous avez prévu dans les jours qui viennent.</p>
-
-      <div class="cartes grille">
-
-        <article class="carte up">
-          <h3>Massage sportif</h3>
-          <p>Travail musculaire ciblé pour dénouer les tensions et accélérer la récupération après l'effort.</p>
-          <ul>
-            <li>Zones définies avec vous</li>
-            <li>Idéal après une séance ou une course</li>
-            <li>Pression ajustée en continu</li>
-          </ul>
-          <div class="carte-bas">
-            <span class="prix">40.–</span>
-            <span class="duree">30 minutes</span>
-          </div>
-          <a class="carte-lien" href="massage-sportif.html">En savoir plus <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="carte up">
-          <h3>Relaxation</h3>
-          <p>Relâchement global du corps et du système nerveux. Pour souffler et redescendre, vraiment.</p>
-          <ul>
-            <li>Corps entier, rythme lent</li>
-            <li>Pour les semaines trop chargées</li>
-            <li>Aucun prérequis sportif</li>
-          </ul>
-          <div class="carte-bas">
-            <span class="prix">70.–</span>
-            <span class="duree">1 heure</span>
-          </div>
-          <a class="carte-lien" href="relaxation.html">En savoir plus <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="carte up">
-          <h3>Hijama</h3>
-          <p>Méthode traditionnelle par ventouses, pour la circulation et la récupération en profondeur.</p>
-          <ul>
-            <li>Matériel à usage unique</li>
-            <li>Points définis lors de l'échange</li>
-            <li>Seule ou combinée au massage</li>
-          </ul>
-          <div class="carte-bas">
-            <span class="prix mot">Sur demande</span>
-            <span class="duree">Selon besoin</span>
-          </div>
-          <a class="carte-lien" href="hijama.html">En savoir plus <span aria-hidden="true">→</span></a>
-        </article>
-
+  <!-- Prestations et tarifs -->
+  <section class="section" id="prestations">
+    <div class="conteneur">
+      <div class="section__tete">
+        <h2>Prestations et tarifs</h2>
+        <p>On choisit ensemble au début de la séance, selon ce qui coince et ce que vous avez prévu les jours suivants.</p>
       </div>
 
-      <div class="extras grille up">
-        <div class="extra"><b>Forfait 5 massages</b><span>5 × 30 min · valable 6 mois — <em>180.–</em></span></div>
-        <div class="extra"><b>Déplacement à domicile</b><span>Genève et alentours — <em>sur demande</em></span></div>
-        <div class="extra"><b>Présence sur compétition</b><span>Séances courtes sur site — <em>sur demande</em></span></div>
+      <ul class="tarifs">
+        <li>
+          <a class="tarif" href="massage-sportif.html">
+            <h3 class="tarif__nom">Massage sportif</h3>
+            <p class="tarif__desc">Travail ciblé sur les zones qui ont encaissé, pour dénouer les tensions et récupérer plus vite après l'effort.</p>
+            <p class="tarif__duree">30 minutes</p>
+            <p class="tarif__prix">40.–</p>
+            <span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="tarif" href="relaxation.html">
+            <h3 class="tarif__nom">Relaxation</h3>
+            <p class="tarif__desc">Relâchement du corps entier et du système nerveux. Pour souffler et redescendre, vraiment.</p>
+            <p class="tarif__duree">1 heure</p>
+            <p class="tarif__prix">70.–</p>
+            <span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="tarif" href="hijama.html">
+            <h3 class="tarif__nom">Hijama</h3>
+            <p class="tarif__desc">Méthode traditionnelle par ventouses, pour la circulation et la récupération en profondeur.</p>
+            <p class="tarif__duree">Selon le besoin</p>
+            <p class="tarif__prix tarif__prix--mot">Sur demande</p>
+            <span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="extras">
+        <p class="extra"><b>Forfait 5 massages</b><span>5 × 30 minutes, valable 6 mois</span><em>180.–</em></p>
+        <p class="extra"><b>À domicile</b><span>Genève et alentours</span><em>Sur demande</em></p>
+        <p class="extra"><b>Sur compétition</b><span>Séances courtes sur place</span><em>Sur demande</em></p>
       </div>
 
-      <p class="note-tarifs up">Tarifs en francs suisses · Paiement sur place · Annulation gratuite jusqu'à 24h avant</p>
+      <p class="note-tarifs">Tarifs en francs suisses, paiement sur place. Annulation gratuite jusqu'à 24 heures avant.</p>
     </div>
   </section>
 
-  <!-- ORIENTATION -->
-  <section id="orientation">
-    <div class="wrap orient">
-      <div class="up">
-        <p class="eyebrow">Quelle prestation</p>
-        <h2>Selon ce que vous venez chercher</h2>
-        <p class="lede" style="margin-bottom:0">Rien n'est figé : on ajuste au début de la séance. Ce tableau donne seulement le point de départ le plus fréquent.</p>
-        <ul class="legende">
-          <li><span class="pastille"></span> Adapté</li>
-          <li><span class="pastille pastille--vide"></span> Possible, mais ce n'est pas le plus direct</li>
-        </ul>
+  <!-- Le praticien -->
+  <section class="praticien" id="praticien">
+    <figure class="praticien__photo">
+      <img src="sevann-1600.webp" srcset="sevann-1200.webp 1200w, sevann-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Sevann en tenue de course sur un sentier de montagne, au milieu des sommets." loading="lazy" decoding="async">
+    </figure>
+    <div class="conteneur praticien__grille">
+      <h2>Sevann, athlète de demi-fond.</h2>
+      <div class="texte">
+        <p>Il connaît la fatigue musculaire et nerveuse de l'intérieur : celle qui suit un bloc d'intensité, une compétition, ou simplement une semaine trop chargée.</p>
+        <p><strong>Axium.Perform</strong> est né de ce constat : la récupération n'est pas un luxe qu'on s'offre quand il reste du temps, c'est une partie du travail. Chaque séance part de votre situation du moment, une tension précise, une fatigue générale, ou juste le besoin de relâcher.</p>
       </div>
-
-      <div class="up">
-        <table class="tbl">
-          <thead>
-            <tr><th scope="col">Votre situation</th><th scope="col">Massage</th><th scope="col">Relaxation</th><th scope="col">Hijama</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Lendemain de course</td><td><span class="pastille"></span></td><td><span class="pastille pastille--vide"></span></td><td><span class="pastille pastille--vide"></span></td></tr>
-            <tr><td>Zone contractée depuis des jours</td><td><span class="pastille"></span></td><td><span class="pastille pastille--vide"></span></td><td><span class="pastille"></span></td></tr>
-            <tr><td>Fatigue générale, sommeil dégradé</td><td><span class="pastille pastille--vide"></span></td><td><span class="pastille"></span></td><td><span class="pastille pastille--vide"></span></td></tr>
-            <tr><td>Semaine de stress, besoin de souffler</td><td><span class="pastille pastille--vide"></span></td><td><span class="pastille"></span></td><td><span class="pastille pastille--vide"></span></td></tr>
-            <tr><td>Récupération profonde, circulation</td><td><span class="pastille pastille--vide"></span></td><td><span class="pastille pastille--vide"></span></td><td><span class="pastille"></span></td></tr>
-            <tr><td>Entretien régulier</td><td><span class="pastille"></span></td><td><span class="pastille"></span></td><td><span class="pastille pastille--vide"></span></td></tr>
-          </tbody>
-        </table>
-      </div>
+      <dl class="faits">
+        <div><dt>Praticien athlète</dt><dd>La fatigue connue de l'intérieur</dd></div>
+        <div><dt>Deux méthodes</dt><dd>Massage et hijama, seuls ou combinés</dd></div>
+        <div><dt>Pour tout le monde</dt><dd>Aucun niveau sportif requis</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- LE TRAVAIL -->
-  <section id="travail" class="sur-papier">
-    <div class="wrap mesure">
-    <div class="duo">
-      <div class="up">
-        <p class="eyebrow">Le travail</p>
-        <h2>Là où ça se joue</h2>
-        <p>Une séance ne se promène pas sur tout le corps. On part des zones qui ont encaissé — celles que vous signalez au début, et celles qui se révèlent sous la main.</p>
-        <p>Chez un coureur, c'est presque toujours la même histoire : la chaîne postérieure qui ne relâche plus, le bas du dos qui compense, les mollets qui restent durs trois jours après la séance de côtes.</p>
-        <ul class="liste">
-          <li>Chaîne postérieure — ischio-jambiers, mollets, fessiers</li>
-          <li>Bas du dos et bassin, souvent en compensation</li>
-          <li>Quadriceps et face externe de la cuisse</li>
-          <li>Épaules et trapèzes, pour les semaines de bureau</li>
-        </ul>
+  <!-- Déroulement -->
+  <section class="section" id="seance">
+    <div class="conteneur">
+      <div class="section__tete">
+        <h2>Une séance en quatre temps.</h2>
+        <p>Rien n'est décidé sans vous, et rien ne commence avant qu'on ait fait le point.</p>
       </div>
-      <figure class="duo-image up">
-        <img src="anatomie-1400.webp"
-             srcset="anatomie-1400.webp 1400w, anatomie-2800.webp 2800w"
-             sizes="(min-width:64rem) 44vw, 100vw"
-             width="1400" height="906"
-             alt="Illustration anatomique : un praticien appuie des deux mains sur les muscles postérieurs d'une personne allongée à plat ventre sur une table de massage."
-             loading="lazy" decoding="async">
-      </figure>
-    </div>
+      <ol class="etapes">
+        <li class="etape"><h3>Échange</h3><p>Un point rapide sur vos douleurs, votre charge d'entraînement et l'objectif du jour.</p></li>
+        <li class="etape"><h3>Travail ciblé</h3><p>Massage ou hijama, selon ce que votre corps demande ce jour-là.</p></li>
+        <li class="etape"><h3>Récupération</h3><p>Relâchement musculaire, retour au calme, corps déchargé.</p></li>
+        <li class="etape"><h3>Conseils</h3><p>Hydratation, points de vigilance, et le bon moment pour revenir.</p></li>
+      </ol>
     </div>
   </section>
 
-  <!-- PRATICIEN -->
-  <section id="praticien">
-    <div class="wrap mesure">
-    <div class="duo">
-      <div class="up">
-        <p class="eyebrow">Le praticien</p>
-        <h2>Sevann</h2>
-        <p>Athlète de demi-fond à la base. Il connaît la fatigue musculaire et nerveuse de l'intérieur — celle qui suit un bloc d'intensité, une compétition, ou simplement une semaine trop chargée.</p>
-        <p><strong>Axium.Perform</strong> est né de ce constat : la récupération n'est pas un luxe qu'on s'offre quand il reste du temps, c'est une partie du travail. Chaque séance part de votre situation du moment — une tension localisée, une fatigue générale, ou juste le besoin de relâcher.</p>
-        <p>Deux approches se complètent : le massage, pour le travail musculaire direct et le relâchement nerveux ; la hijama, méthode traditionnelle par ventouses, pour la circulation et la récupération en profondeur.</p>
+  <!-- Questions -->
+  <section class="section" id="questions">
+    <div class="conteneur">
+      <div class="questions__grille">
+        <div class="questions__aside">
+          <h2>Questions fréquentes</h2>
+          <p>Une autre question ? <a class="lien" href="https://wa.me/41787310732" target="_blank" rel="noopener">Écrivez-moi sur WhatsApp</a>.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Comment choisir entre massage et hijama ?<span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq__corps">
+              <p>Le plus simple est de ne pas choisir seul : on en parle au début de la séance. En règle générale, le massage répond à une tension musculaire identifiée ou à une récupération après l'effort ; la hijama s'adresse plutôt à un besoin de circulation et de récupération plus profonde.</p>
+              <p>Les deux peuvent être combinés dans une même séance si cela a du sens pour votre situation.</p>
+            </div>
+          </details>
+          <details>
+            <summary>La hijama, c'est quoi exactement ?<span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq__corps">
+              <p>Une méthode traditionnelle par ventouses : des cupules sont posées sur des points précis afin de créer une aspiration locale. Le matériel utilisé est à usage unique.</p>
+              <p>C'est une pratique de bien-être et de récupération, pas un acte médical. En cas de doute sur votre situation, parlez-en d'abord à votre médecin.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Est-ce que c'est douloureux ?<span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq__corps">
+              <p>La pression est ajustée en continu pendant la séance. Un travail sur une zone très contractée peut être inconfortable sur le moment, mais rien ne doit être douloureux : dites-le simplement et on adapte immédiatement.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Comment me préparer ?<span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq__corps">
+              <p>Venez avec une tenue confortable, évitez un repas lourd juste avant, et prévoyez de bien vous hydrater avant comme après. Si vous venez après un entraînement ou une compétition, mentionnez-le : cela change la façon de travailler.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Et si je dois annuler ?<span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq__corps">
+              <p>L'annulation est gratuite jusqu'à 24 heures avant le rendez-vous, directement depuis le lien de confirmation reçu à la réservation. Passé ce délai, la séance peut être facturée.</p>
+            </div>
+          </details>
+        </div>
       </div>
 
-      <figure class="portrait up">
-        <img src="sevann-1200.webp"
-             srcset="sevann-1200.webp 1200w, sevann-1600.webp 1600w"
-             sizes="(min-width:64rem) 25rem, 100vw"
-             width="1200" height="900"
-             alt="Sevann en montagne, en tenue de course, sur un sentier de pierres."
-             loading="lazy" decoding="async">
-      </figure>
-    </div>
-    </div>
-  </section>
-
-  <!-- SÉANCE -->
-  <section id="seance" class="sur-papier">
-    <div class="wrap mesure">
-      <p class="eyebrow up">Déroulement</p>
-      <h2 class="up">Comment se passe une séance</h2>
-      <p class="lede up">Quatre temps, toujours les mêmes. Rien n'est décidé sans vous, et rien ne commence avant qu'on ait fait le point.</p>
-
-      <div class="etapes grille">
-        <div class="etape up"><i>Étape 01</i><h3>Échange</h3><p>Un point rapide sur vos douleurs, votre charge d'entraînement et l'objectif du jour.</p></div>
-        <div class="etape up"><i>Étape 02</i><h3>Travail ciblé</h3><p>Massage ou hijama, selon ce que votre corps demande ce jour-là.</p></div>
-        <div class="etape up"><i>Étape 03</i><h3>Récupération</h3><p>Relâchement musculaire, retour au calme, corps déchargé.</p></div>
-        <div class="etape up"><i>Étape 04</i><h3>Conseils</h3><p>Hydratation, points de vigilance et suivi jusqu'à la prochaine séance.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUESTIONS -->
-  <section id="questions">
-    <div class="wrap etroit">
-      <p class="eyebrow up">Questions</p>
-      <h2 class="up">Avant de venir</h2>
-
-      <div class="faq up">
-
-        <details>
-          <summary>Comment choisir entre massage et hijama ?<i aria-hidden="true"></i></summary>
-          <div class="faq-corps">
-            <p>Le plus simple est de ne pas choisir seul : on en parle au début de la séance. En règle générale, le massage répond à une tension musculaire identifiée ou à une récupération après effort ; la hijama s'adresse plutôt à un besoin de circulation et de récupération plus profonde.</p>
-            <p>Les deux peuvent être combinés dans une même séance si cela a du sens pour votre situation.</p>
-          </div>
-        </details>
-
-        <details>
-          <summary>La hijama, c'est quoi exactement ?<i aria-hidden="true"></i></summary>
-          <div class="faq-corps">
-            <p>Une méthode traditionnelle par ventouses : des cupules sont posées sur des points précis afin de créer une aspiration locale. Le matériel utilisé est à usage unique.</p>
-            <p>Il s'agit d'une pratique de bien-être et de récupération, pas d'un acte médical. En cas de doute sur votre situation, parlez-en d'abord à votre médecin.</p>
-          </div>
-        </details>
-
-        <details>
-          <summary>Est-ce que c'est douloureux ?<i aria-hidden="true"></i></summary>
-          <div class="faq-corps">
-            <p>La pression est ajustée en continu pendant la séance. Un travail sur une zone très contractée peut être inconfortable sur le moment, mais rien ne doit être douloureux : dites-le simplement et on adapte immédiatement.</p>
-          </div>
-        </details>
-
-        <details>
-          <summary>Comment me préparer ?<i aria-hidden="true"></i></summary>
-          <div class="faq-corps">
-            <p>Venez avec une tenue confortable, évitez un repas lourd juste avant, et prévoyez de bien vous hydrater avant comme après. Si vous venez après une séance d'entraînement ou une compétition, mentionnez-le : cela change la façon de travailler.</p>
-          </div>
-        </details>
-
-        <details>
-          <summary>Et si je dois annuler ?<i aria-hidden="true"></i></summary>
-          <div class="faq-corps">
-            <p>L'annulation est gratuite jusqu'à 24h avant le rendez-vous, directement depuis le lien de confirmation reçu à la réservation. Passé ce délai, la séance peut être facturée.</p>
-          </div>
-        </details>
-
-      </div>
-
-      <div class="vigilance up">
-        <h3>Points de vigilance</h3>
-        <p>Certaines situations demandent un avis médical <strong>avant</strong> une séance. Si l'un de ces points vous concerne, parlez-m'en avant de réserver — on adaptera, ou je vous orienterai.</p>
+      <div class="vigilance" id="avant-de-reserver">
+        <h3>Avant de réserver</h3>
+        <p>Certaines situations demandent un avis médical <strong>avant</strong> une séance. Si l'un de ces points vous concerne, parlez-m'en avant de réserver : on adaptera, ou je vous orienterai.</p>
         <ul>
           <li>Blessure récente, entorse ou fracture en consolidation</li>
           <li>Traitement anticoagulant, trouble de la coagulation</li>
@@ -992,82 +211,83 @@ footer{ background:var(--papier); padding:clamp(52px,6vw,80px) 0 40px; }
           <li>Maladie de peau ou eczéma sur la zone</li>
           <li>Diabète mal équilibré</li>
           <li>Cancer en cours de traitement</li>
-          <li>Anémie sévère — spécifique à la hijama</li>
+          <li>Anémie sévère, spécifique à la hijama</li>
         </ul>
-        <p class="fin">Cette liste ne remplace pas un avis médical et ne prétend pas être complète. En cas de doute, la bonne réponse est toujours d'en parler d'abord à votre médecin.</p>
+        <p class="fin secondaire">Cette liste ne remplace pas un avis médical et ne prétend pas être complète. En cas de doute, la bonne réponse est toujours d'en parler d'abord à votre médecin.</p>
       </div>
     </div>
   </section>
 
-  <!-- RÉSERVATION -->
-  <section id="reserver" class="sur-papier">
-    <div class="wrap">
-      <p class="eyebrow up">Réservation</p>
-      <h2 class="up">Prendre rendez-vous</h2>
-      <p class="lede up">Choisissez votre créneau directement. Annulation gratuite jusqu'à 24h avant.</p>
+  <!-- Réservation -->
+  <section class="section section--noire" id="reserver">
+    <div class="conteneur">
+      <div class="section__tete">
+        <h2>Réserver une séance</h2>
+        <p>Choisissez votre créneau directement. Annulation gratuite jusqu'à 24 heures avant.</p>
+      </div>
 
-      <div class="resa">
-
-        <div class="cal-shell up">
-          <div class="cal-repli" id="calRepli">
-            <p id="calLabel">Chargement du calendrier</p>
-            <a class="btn btn--vide" href="https://cal.com/axium.perform" target="_blank" rel="noopener">Ouvrir dans un onglet →</a>
+      <div class="reserver__grille">
+        <div class="cal">
+          <div class="cal__repli" id="cal-repli">
+            <p id="cal-etat">Chargement du calendrier…</p>
+            <a class="btn btn--noir" href="https://cal.com/axium.perform" target="_blank" rel="noopener">Ouvrir le calendrier</a>
           </div>
-          <div class="cal-widget" id="calWidget" data-cal="axium.perform"></div>
+          <div class="cal__widget" id="cal-widget" data-cal="axium.perform"></div>
         </div>
 
-        <div class="resa-aside up">
+        <div>
           <div class="contacts">
-            <a href="tel:+41787310732"><span>Téléphone</span><b>078 731 07 32</b></a>
-            <a href="https://wa.me/41787310732" target="_blank" rel="noopener"><span>WhatsApp</span><b>Écrire →</b></a>
-            <div class="mail">
-              <span>E-mail</span>
-              <a href="mailto:axium.perform@gmail.com">axium.perform@gmail.com</a>
-              <button class="copier" type="button" aria-live="polite" data-copie="axium.perform@gmail.com">Copier</button>
+            <a class="contact" href="tel:+41787310732">
+              <span class="contact__libelle">Téléphone</span>
+              <span class="contact__valeur">078 731 07 32</span>
+              <span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="contact" href="https://wa.me/41787310732" target="_blank" rel="noopener">
+              <span class="contact__libelle">WhatsApp</span>
+              <span class="contact__valeur">Écrire un message</span>
+              <span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <div class="contact">
+              <span class="contact__libelle">E-mail</span>
+              <a class="contact__valeur" href="mailto:axium.perform@gmail.com">axium.perform@gmail.com</a>
+              <button class="copier" type="button" data-copie="axium.perform@gmail.com" aria-live="polite">Copier</button>
             </div>
-            <a href="https://www.instagram.com/axium.perform" target="_blank" rel="noopener"><span>Instagram</span><b>@axium.perform →</b></a>
+            <a class="contact" href="https://www.instagram.com/axium.perform" target="_blank" rel="noopener">
+              <span class="contact__libelle">Instagram</span>
+              <span class="contact__valeur">@axium.perform</span>
+              <span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
           </div>
 
-          <!-- ┌──────────────────────────────────────────────────────┐
-               │ À COMPLÉTER — adresse exacte et horaires.            │
-               │ Penser aussi au bloc JSON-LD en bas de page.         │
-               └──────────────────────────────────────────────────────┘ -->
           <div class="infos">
             <p><strong>Lieu.</strong> Genève. L'adresse précise est communiquée à la confirmation du rendez-vous.</p>
             <p><strong>Sur place.</strong> Tenue confortable, paiement en CHF.</p>
-            <p><strong>Annulation.</strong> Gratuite jusqu'à 24h avant, depuis le lien de confirmation.</p>
+            <p><strong>Annulation.</strong> Gratuite jusqu'à 24 heures avant, depuis le lien de confirmation.</p>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="pied">
-
-      <div class="pied-marque">
-        <a class="logo logo--grand" href="#contenu" aria-label="Axium.Perform">
-          <span class="logo-nom">Axium</span><span class="logo-filet" aria-hidden="true"></span><span class="logo-qualif">Perform<br>Genève</span>
-        </a>
-        <p>Massage sportif, relaxation et hijama à Genève. Récupération et performance.</p>
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied__haut">
+      <div class="pied__marque">
+        <img src="logo-axium.svg" alt="Axium.Perform" width="240" height="100" loading="lazy">
+        <p>Massage sportif, relaxation et hijama à Genève.</p>
       </div>
-
-      <nav aria-label="Prestations">
-        <h4>Prestations</h4>
+      <nav aria-labelledby="pied-prestations">
+        <h2 id="pied-prestations">Prestations</h2>
         <ul>
           <li><a href="massage-sportif.html">Massage sportif</a></li>
           <li><a href="relaxation.html">Relaxation</a></li>
           <li><a href="hijama.html">Hijama</a></li>
-          <li><a href="#reserver">Réserver</a></li>
         </ul>
       </nav>
-
-      <nav aria-label="Contact">
-        <h4>Contact</h4>
+      <nav aria-labelledby="pied-contact">
+        <h2 id="pied-contact">Contact</h2>
         <ul>
           <li><a href="tel:+41787310732">078 731 07 32</a></li>
           <li><a href="https://wa.me/41787310732" target="_blank" rel="noopener">WhatsApp</a></li>
@@ -1075,234 +295,44 @@ footer{ background:var(--papier); padding:clamp(52px,6vw,80px) 0 40px; }
           <li><a href="https://www.instagram.com/axium.perform" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </nav>
-
     </div>
-
     <div class="cgv">
-      <h4>Conditions générales</h4>
+      <h2>Conditions générales</h2>
       <p>Toute réservation via Axium.Perform implique l'acceptation des conditions ci-dessous.</p>
-      <p>Une annulation doit être effectuée au minimum <strong>24h à l'avance</strong>. Dans le cas contraire, la séance peut être facturée.</p>
+      <p>Une annulation doit être effectuée au minimum <strong>24 heures à l'avance</strong>. Dans le cas contraire, la séance peut être facturée.</p>
       <p>Les prestations proposées sont des services de bien-être et de récupération. Elles ne remplacent en aucun cas un avis ou un traitement médical.</p>
       <p>En réservant, le client confirme avoir pris connaissance de ces conditions et les accepter pleinement.</p>
-      <p class="bas">© <span id="annee">2026</span> Axium.Perform — Genève</p>
     </div>
+    <p class="copyright">© <span id="annee">2026</span> Axium.Perform, Genève</p>
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/41787310732" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c-4.9 0-8.8 3.5-8.8 7.8 0 2.4 1.2 4.5 3.1 5.9v3.9l3.6-2a10 10 0 0 0 2.1.2c4.9 0 8.8-3.5 8.8-7.9S16.9 3.2 12 3.2Z"/></svg>
-  <span>WhatsApp</span>
-</a>
+<a class="wa" href="https://wa.me/41787310732" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.4a8.4 8.4 0 1 1 15.5-4.5z"/></svg><span>WhatsApp</span></a>
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"HealthAndBeautyBusiness",
-  "name":"Axium.Perform",
-  "description":"Massage sportif, relaxation et hijama à Genève. Récupération et performance, par un praticien lui-même athlète de demi-fond.",
-  "areaServed":"Genève, Suisse",
-  "telephone":"+41787310732",
-  "email":"axium.perform@gmail.com",
-  "sameAs":["https://www.instagram.com/axium.perform"],
-  "address":{"@type":"PostalAddress","addressLocality":"Genève","addressCountry":"CH"},
-  "currenciesAccepted":"CHF",
-  "potentialAction":{"@type":"ReserveAction","target":"https://cal.com/axium.perform"},
-  "makesOffer":[
-    {"@type":"Offer","name":"Massage sportif","price":"40","priceCurrency":"CHF"},
-    {"@type":"Offer","name":"Relaxation","price":"70","priceCurrency":"CHF"},
-    {"@type":"Offer","name":"Forfait 5 massages","price":"180","priceCurrency":"CHF"},
-    {"@type":"Offer","name":"Hijama"}
+  "@context": "https://schema.org",
+  "@type": "HealthAndBeautyBusiness",
+  "name": "Axium.Perform",
+  "description": "Massage sportif, relaxation et hijama à Genève. Récupération et performance, par un praticien lui-même athlète de demi-fond.",
+  "url": "https://axium-perform.github.io/axium-perform/",
+  "logo": "https://axium-perform.github.io/axium-perform/logo-axium.svg",
+  "image": "https://axium-perform.github.io/axium-perform/og-image.jpg",
+  "areaServed": "Genève, Suisse",
+  "telephone": "+41787310732",
+  "email": "axium.perform@gmail.com",
+  "sameAs": ["https://www.instagram.com/axium.perform"],
+  "address": { "@type": "PostalAddress", "addressLocality": "Genève", "addressCountry": "CH" },
+  "currenciesAccepted": "CHF",
+  "potentialAction": { "@type": "ReserveAction", "target": "https://cal.com/axium.perform" },
+  "makesOffer": [
+    { "@type": "Offer", "name": "Massage sportif", "price": "40", "priceCurrency": "CHF" },
+    { "@type": "Offer", "name": "Relaxation", "price": "70", "priceCurrency": "CHF" },
+    { "@type": "Offer", "name": "Forfait 5 massages", "price": "180", "priceCurrency": "CHF" },
+    { "@type": "Offer", "name": "Hijama" }
   ]
 }
 </script>
-
-<script>
-(function(){
-'use strict';
-
-const root = document.documentElement;
-const an = document.getElementById('annee');
-if(an) an.textContent = new Date().getFullYear();
-
-/* En-tête : un filet apparaît dès qu'on quitte le haut de page. */
-let tick = false;
-addEventListener('scroll', () => {
-  if(tick) return;
-  tick = true;
-  requestAnimationFrame(() => { root.classList.toggle('is-scrolled', scrollY > 8); tick = false; });
-}, { passive:true });
-
-/* Menu mobile */
-const burger = document.getElementById('burger');
-const mob = document.getElementById('mob');
-function fermer(){
-  mob.classList.remove('open'); burger.classList.remove('open');
-  burger.setAttribute('aria-expanded','false');
-  burger.setAttribute('aria-label','Ouvrir le menu');
-  document.body.classList.remove('is-locked');
-}
-burger.addEventListener('click', () => {
-  /* Mesuré au moment du clic : l'en-tête descend tant que la bande
-     d'annonce est visible, et remonte dès qu'on a défilé. */
-  root.style.setProperty('--sous-entete',
-    Math.round(document.querySelector('header').getBoundingClientRect().bottom) + 'px');
-  const ouvert = mob.classList.toggle('open');
-  burger.classList.toggle('open', ouvert);
-  burger.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
-  burger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
-  document.body.classList.toggle('is-locked', ouvert);
-});
-mob.querySelectorAll('a').forEach(a => a.addEventListener('click', fermer));
-addEventListener('keydown', e => { if(e.key === 'Escape') fermer(); });
-
-/* Une seule réponse ouverte à la fois dans la FAQ. */
-const qs = Array.from(document.querySelectorAll('.faq details'));
-qs.forEach(d => d.addEventListener('toggle', () => {
-  if(d.open) qs.forEach(o => { if(o !== d) o.open = false; });
-}));
-
-/* Entrées au défilement. Sans script, .up n'est jamais masqué. */
-const blocs = Array.from(document.querySelectorAll('.up'));
-const tout = () => blocs.forEach(el => el.classList.add('vu'));
-
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-  tout();
-}else{
-  const io = new IntersectionObserver((es) => {
-    es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vu'); io.unobserve(e.target); } });
-  }, { threshold:.08, rootMargin:'0px 0px -5% 0px' });
-
-  blocs.forEach(el => {
-    const voisins = Array.from(el.parentElement.children).filter(n => n.classList.contains('up'));
-    const k = voisins.indexOf(el);
-    if(k > 0) el.style.transitionDelay = (k * 0.07).toFixed(2) + 's';
-
-    /* Ce qui est déjà à l'écran au chargement s'affiche sans attendre :
-       le premier regard ne doit jamais tomber sur du vide. */
-    if(el.getBoundingClientRect().top < innerHeight + 200) el.classList.add('vu');
-    else io.observe(el);
-  });
-
-  /* Filet : si l'observateur ne se déclenche pas — navigateur ancien,
-     onglet en arrière-plan, script interrompu — tout finit par s'afficher.
-     Un texte ne reste jamais invisible à cause d'une animation. */
-  setTimeout(tout, 2500);
-  addEventListener('beforeprint', tout);
-}
-
-/* Copier l'adresse.
-
-   Le presse-papiers moderne demande une page servie en https. Là où il
-   n'est pas disponible — file://, navigateur ancien — on passe par une
-   zone de texte sélectionnée, ce qui doit se faire dans le geste de
-   l'utilisateur, donc sans attendre.
-
-   Là où il est disponible, on ne se contente pas d'attraper les erreurs :
-   quand l'autorisation est refusée en silence, la promesse reste en
-   attente et ne rejette jamais. Un garde-fou tranche au bout de 1,2 s,
-   sinon le bouton ne répondrait tout simplement pas.
-
-   Dans tous les cas, l'adresse reste écrite à l'écran : le bouton n'est
-   jamais le seul moyen de l'obtenir. */
-document.querySelectorAll('[data-copie]').forEach(bouton => {
-  const parDefaut = bouton.textContent;
-
-  const repondre = (ok) => {
-    if(bouton.dataset.fait) return;
-    bouton.dataset.fait = '1';
-    bouton.textContent = ok ? 'Copié' : 'À recopier';
-    setTimeout(() => {
-      bouton.textContent = parDefaut;
-      delete bouton.dataset.fait;
-    }, 2000);
-  };
-
-  const parSelection = (texte) => {
-    const z = document.createElement('textarea');
-    z.value = texte;
-    z.setAttribute('readonly', '');
-    z.style.cssText = 'position:fixed;top:-100px;opacity:0';
-    document.body.appendChild(z);
-    z.select();
-    let ok = false;
-    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
-    z.remove();
-    return ok;
-  };
-
-  bouton.addEventListener('click', () => {
-    const texte = bouton.dataset.copie;
-
-    if(window.isSecureContext && navigator.clipboard){
-      navigator.clipboard.writeText(texte)
-        .then(() => repondre(true))
-        .catch(() => repondre(parSelection(texte)));
-      setTimeout(() => repondre(false), 1200);
-    }else{
-      repondre(parSelection(texte));
-    }
-  });
-});
-
-/* ─────────────── CALENDRIER ───────────────
-   Le conteneur est visible dès le chargement de la page : Cal.com peut
-   donc se mesurer correctement, ce qui n'était pas le cas quand il était
-   monté dans un menu encore masqué. On attend malgré tout que la section
-   approche pour ne pas charger un script tiers dont personne n'a besoin
-   en haut de page. */
-(function calendrier(){
-  const widget = document.getElementById('calWidget');
-  const repli  = document.getElementById('calRepli');
-  const label  = document.getElementById('calLabel');
-  if(!widget) return;
-
-  const vu = new MutationObserver(() => {
-    if(widget.querySelector('iframe')){
-      vu.disconnect();
-      setTimeout(() => repli && repli.classList.add('is-done'), 500);
-    }
-  });
-  vu.observe(widget, { childList:true, subtree:true });
-
-  const echec = () => {
-    if(label) label.textContent = 'Calendrier momentanément indisponible';
-    if(repli && !repli.dataset.secours){
-      repli.dataset.secours = '1';
-      const p = document.createElement('p');
-      p.style.cssText = 'text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;font-size:.92rem;line-height:1.9;color:var(--gris)';
-      p.innerHTML = 'Réservez directement :<br>' +
-        '<a style="color:var(--accent)" href="tel:+41787310732">078 731 07 32</a> · ' +
-        '<a style="color:var(--accent)" href="https://wa.me/41787310732" target="_blank" rel="noopener">WhatsApp</a> · ' +
-        '<a style="color:var(--accent)" href="mailto:axium.perform@gmail.com">axium.perform@gmail.com</a>';
-      repli.appendChild(p);
-    }
-  };
-
-  function charger(){
-    const s = document.createElement('script');
-    s.src = 'https://app.cal.com/embed/embed.js';
-    s.async = true;
-    s.onload = () => {
-      if(!window.Cal){ echec(); return; }
-      try{
-        window.Cal('init', { origin:'https://cal.com' });
-        window.Cal('inline', { elementOrSelector:'#calWidget', calLink: widget.dataset.cal });
-        window.Cal('ui', { theme:'light' });
-      }catch(e){ echec(); }
-    };
-    s.onerror = echec;
-    document.head.appendChild(s);
-    setTimeout(() => { if(!widget.querySelector('iframe')) echec(); }, 12000);
-  }
-
-  const io = new IntersectionObserver(es => {
-    if(es.some(e => e.isIntersecting)){ io.disconnect(); charger(); }
-  }, { rootMargin:'700px 0px' });
-  io.observe(widget);
-})();
-
-})();
-</script>
-
+<script src="site.js" defer></script>
 </body>
 </html>

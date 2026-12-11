@@ -3,173 +3,105 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 
 <title>Suivi client — Axium.Perform</title>
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2314140F'/%3E%3Cpath transform='translate(32.47 78.00) scale(0.07671 -0.07671)' fill='%23FFFFFF' d='M-3 0Q-18 0 -18 10Q-18 20 -4 23L11 26Q31 30 41.0 45.5Q51 61 58 89L213 714Q215 724 219.5 727.0Q224 730 228 730Q233 730 237.5 727.0Q242 724 244 714L402 80Q409 52 418.0 41.0Q427 30 446 26L461 23Q475 20 475 10Q475 0 460 0H289Q275 0 275 11Q275 22 292 23L311 25Q328 27 332.5 36.0Q337 45 332 67L294 222Q288 248 261 248H156Q130 248 123 222L89 88Q74 31 119 25L134 23Q151 20 151 11Q151 0 137 0ZM153 278H263Q279 278 276 295L212 563H207L140 295Q137 278 153 278Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="page.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 
 <style>
 /* ═══════════════════════════════════════════════════════════════════
    SUIVI CLIENT — outil privé
    ───────────────────────────────────────────────────────────────────
    Tout est stocké dans le navigateur de l'appareil qui ouvre la page.
-   Aucun serveur, aucun envoi, aucun compte. C'est un carnet, pas une
-   application : simple, mais ça implique deux choses à savoir, dites
-   franchement à l'écran plutôt que cachées dans une doc.
+   Aucun serveur, aucun envoi, aucun compte. Même allure que le site
+   (style.css), avec seulement ce qui est propre à l'outil ici.
    ═══════════════════════════════════════════════════════════════════ */
 
-.outil{ max-width:980px; margin-inline:auto; padding:0 var(--gouttiere) 70px; }
+.outil { max-width: calc(64rem + 2 * var(--gouttiere)); margin-inline: auto; padding: clamp(1.5rem, 4vw, 3rem) var(--gouttiere) 4.5rem; }
+.outil h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.25rem; }
+.kicker { font-size: 0.875rem; color: var(--gris); margin-bottom: 0.6rem; }
 
-.avert{
-  border-radius:var(--rayon);
-  border:1px solid rgba(180,110,20,0.28);
-  background:rgba(214,145,40,0.07);
-  padding:16px 20px;
-  margin-bottom:30px;
-}
-.avert p{ color:var(--gris); font-size:.88rem; margin:0 0 8px; max-width:none; }
-.avert p:last-child{ margin:0; }
-.avert strong{ color:#8A5A10; font-weight:600; }
+.avert { background: var(--fond); padding: 1.1rem 1.25rem; margin-bottom: 1.75rem; }
+.avert p { color: var(--gris); font-size: 0.9375rem; max-width: 60em; }
+.avert p + p { margin-top: 0.5rem; }
+.avert strong { color: var(--noir); font-weight: 600; }
 
-.barre{
-  display:flex; flex-wrap:wrap; gap:10px;
-  align-items:center;
-  margin-bottom:22px;
-}
+.barre { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 1.5rem; }
+.recherche { flex: 1 1 14rem; }
 
-input, textarea, select{
-  border-radius:10px;
-  font-family:'Inter',system-ui,sans-serif;
-  font-size:.95rem;
-  background:#FFFFFF;
-  color:var(--encre);
-  border:1px solid var(--ligne);
-  padding:11px 14px;
-  width:100%;
+input, textarea, select {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--noir);
+  background: var(--blanc); border: 1.5px solid var(--ligne); border-radius: 0;
+  padding: 0.7rem 0.9rem; transition: border-color var(--vite);
 }
-input::placeholder, textarea::placeholder{ color:var(--gris-faible); }
-input:focus, textarea:focus, select:focus{ outline:2px solid var(--accent); outline-offset:1px; }
-textarea{ resize:vertical; min-height:74px; line-height:1.6; }
-select option{ background:#fff; }
+input:hover, textarea:hover, select:hover { border-color: #bdbdbd; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--bleu); outline-offset: 1px; border-color: var(--noir); }
+input::placeholder, textarea::placeholder { color: #8a8a8a; }
+textarea { resize: vertical; min-height: 5rem; line-height: 1.5; }
 
-.btn{
-  font-family:'Space Mono',monospace;
-  font-weight:700; font-size:.68rem;
-  letter-spacing:.12em; text-transform:uppercase;
-  background:var(--encre); color:var(--fond);
-  border:1px solid var(--encre);
-  padding:11px 20px;
-  border-radius:100px;
-  cursor:pointer;
-  white-space:nowrap;
-  transition:background .3s var(--ease), color .3s var(--ease);
-}
-.btn:hover{ background:transparent; color:var(--encre); }
-.btn--ghost{ background:transparent; color:var(--encre); }
-.btn--ghost:hover{ background:var(--encre); color:var(--fond); }
-.btn--danger{ background:transparent; color:#B03A30; border-color:rgba(176,58,48,.4); }
-.btn--danger:hover{ background:#B03A30; color:#fff; border-color:#B03A30; }
+.outil .btn { min-height: 2.75rem; padding: 0 1.2rem; font-size: 0.9375rem; background: var(--noir); color: var(--blanc); }
+.outil .btn:hover { background: var(--blanc); color: var(--noir); }
+.outil .btn--ghost { background: transparent; color: var(--noir); }
+.outil .btn--ghost:hover { background: var(--noir); color: var(--blanc); }
+.outil .btn--danger { background: transparent; color: var(--gris); border-color: var(--ligne); }
+.outil .btn--danger:hover { background: var(--noir); color: var(--blanc); border-color: var(--noir); }
 
-.recherche{ flex:1; min-width:190px; }
+.grille { display: grid; gap: 1.75rem; }
+@media (min-width: 54rem) { .grille { grid-template-columns: 17rem 1fr; align-items: start; } }
 
-.grille{ display:grid; gap:26px; }
-@media (min-width:860px){ .grille{ grid-template-columns:288px 1fr; align-items:start; } }
+.compteur { font-size: 0.8125rem; color: var(--gris); margin-bottom: 0.6rem; font-variant-numeric: tabular-nums; }
+.liste { display: grid; border-top: 1.5px solid var(--noir); }
+.liste button {
+  display: block; width: 100%; text-align: left;
+  padding: 0.85rem 0.9rem; border-bottom: 1px solid var(--ligne);
+  font-weight: 600; transition: background-color var(--vite), color var(--vite);
+}
+.liste button:hover { background: var(--fond); }
+.liste button[aria-current="true"] { background: var(--noir); color: var(--blanc); }
+.liste small { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--gris); margin-top: 0.1rem; }
+.liste button[aria-current="true"] small { color: var(--gris-clair); }
 
-.liste{ display:grid; gap:2px; }
-.liste button{
-  display:block; width:100%; text-align:left;
-  background:var(--surface);
-  border:1px solid transparent;
-  border-left:2px solid transparent;
-  color:var(--encre);
-  padding:13px 15px;
-  cursor:pointer;
-  font-family:'Inter',sans-serif; font-size:.94rem;
-  transition:background .25s var(--ease), border-color .25s var(--ease);
-}
-.liste button:hover{ background:var(--papier-2,#EDEFF1); }
-.liste button[aria-current="true"]{ border-left-color:var(--accent); background:rgba(14,124,153,0.08); }
-.liste small{
-  display:block;
-  font-family:'Space Mono',monospace;
-  font-size:.6rem; letter-spacing:.08em;
-  color:var(--gris-faible);
-  margin-top:3px;
-}
+.fiche { border: 1.5px solid var(--noir); padding: clamp(1.1rem, 3vw, 1.75rem); min-width: 0; }
+.fiche h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1.25rem; }
+.fiche form + h2 { margin-top: 2.5rem; }
+.fiche form .btn { margin-top: 0.4rem; }
 
-.fiche{ border:1px solid var(--ligne); border-radius:var(--rayon); padding:clamp(18px,3vw,28px); min-width:0; }
-.fiche h2{ margin-top:0; border-top:0; padding-top:0; }
+.champ { display: grid; gap: 0.35rem; margin-bottom: 0.9rem; }
+.champ label { font-size: 0.8125rem; font-weight: 600; color: var(--gris); }
+.duo { display: grid; gap: 0 0.9rem; }
+@media (min-width: 36rem) { .duo { grid-template-columns: 1fr 1fr; } }
 
-.champ{ display:grid; gap:6px; margin-bottom:13px; }
-.champ label{
-  font-family:'Space Mono',monospace;
-  font-size:.6rem; letter-spacing:.16em; text-transform:uppercase;
-  color:var(--gris-faible);
-}
-.duo{ display:grid; gap:13px; }
-@media (min-width:560px){ .duo{ grid-template-columns:1fr 1fr; } }
+.seance { border-top: 1px solid var(--ligne); padding: 1rem 0; }
+.seance-tete { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between; margin-bottom: 0.35rem; }
+.seance-date { font-weight: 600; font-variant-numeric: tabular-nums; }
+.seance-type { font-size: 0.8125rem; color: var(--gris); border: 1px solid var(--ligne); padding: 0.1rem 0.55rem; }
+.seance p { font-size: 0.9375rem; color: var(--gris); white-space: pre-wrap; margin: 0 0 0.25rem; }
+.seance .zones { color: var(--noir); font-weight: 600; }
 
-.seance{
-  border-top:1px solid var(--ligne);
-  padding:15px 0;
-}
-.seance:first-of-type{ border-top:0; }
-.seance-tete{
-  display:flex; flex-wrap:wrap; gap:8px 14px;
-  align-items:baseline; justify-content:space-between;
-  margin-bottom:6px;
-}
-.seance-date{
-  font-family:'Space Mono',monospace;
-  font-size:.7rem; letter-spacing:.08em;
-  color:var(--accent);
-  font-variant-numeric:tabular-nums;
-}
-.seance-type{
-  font-family:'Space Mono',monospace;
-  font-size:.6rem; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--gris-faible);
-  border:1px solid var(--ligne);
-  padding:3px 9px;
-}
-.seance p{ font-size:.92rem; margin:0 0 4px; white-space:pre-wrap; }
-.seance .zones{ color:var(--encre); font-weight:500; }
-
-.vide{
-  color:var(--gris-faible);
-  font-size:.92rem;
-  padding:26px 0;
-  text-align:center;
-}
-
-.compteur{
-  font-family:'Space Mono',monospace;
-  font-size:.62rem; letter-spacing:.12em; text-transform:uppercase;
-  color:var(--gris-faible);
-  font-variant-numeric:tabular-nums;
-}
+.vide { color: var(--gris); font-size: 0.9375rem; padding: 1.5rem 0; text-align: center; }
 </style>
 
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="index.html" aria-label="Axium.Perform — accueil"><span class="mark-nom">Axium</span><span class="mark-filet" aria-hidden="true"></span><span class="mark-qualif">Perform<br>Genève</span></a>
-    <a class="back" href="index.html">← Site public</a>
+<header class="entete">
+  <div class="conteneur entete__in">
+    <a class="entete__logo" href="index.html"><img src="logo-axium.svg" alt="Axium.Perform" width="240" height="100"></a>
+    <a class="btn btn--contour btn--petit" href="index.html">Site public</a>
   </div>
 </header>
 
 <main class="outil">
 
   <p class="kicker">Outil privé — hors du site public</p>
-  <h1 style="font-size:clamp(1.9rem,6vw,2.9rem);margin-bottom:20px">Suivi client</h1>
+  <h1>Suivi client</h1>
 
   <div class="avert">
     <p><strong>Où sont les données.</strong> Tout reste dans le navigateur de cet appareil. Rien n'est envoyé nulle part, il n'y a ni compte ni serveur. Sur un autre téléphone ou un autre navigateur, cette page sera vide.</p>
@@ -199,10 +131,10 @@ select option{ background:#fff; }
 
 </main>
 
-<footer class="bas">
-  <div class="wrap">
+<footer class="pied pied--simple">
+  <div class="conteneur liens">
     <a href="index.html">Site public</a>
-    <span>Page privée · non indexée · données locales</span>
+    <span class="secondaire">Page privée, non indexée, données locales</span>
   </div>
 </footer>
 
